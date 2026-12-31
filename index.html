@@ -32,7 +32,7 @@ main{position:relative}
 .box{width:100%;max-width:560px;background:#fff;border-radius:26px 26px 0 0;padding:22px 20px 28px;display:grid;gap:13px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}#who{background:#ecebf2;border-radius:22px;padding:7px 15px 7px 8px;display:flex;align-items:center;gap:8px;text-align:left;font:800 16px/1.15 Nunito,sans-serif;min-width:0}#who svg{width:30px;height:30px;flex:none}#who span{overflow:hidden;text-overflow:ellipsis}#who small{display:block;font:700 13px Nunito,sans-serif}.top h1{white-space:nowrap;font-size:38px}
 #profil fieldset{border:0;padding:0;margin:0;min-width:0}#profil label,#profil legend{font-weight:800;padding:0}#profil .dob{display:grid;grid-template-columns:1fr 1.7fr 1.3fr;gap:8px;margin-top:6px}#profil .dob select{padding:10px 6px}#profil .nm{display:grid;gap:6px}#page{font-weight:800;min-height:24px}#profil .small{font-size:14px}
-#lv{display:grid;grid-template-columns:1fr 1fr;gap:10px}#lv button{background:#ecebf2;color:#1d1a33;border-radius:16px;padding:10px 8px;display:grid;gap:1px;font:800 14px/1.25 Nunito,sans-serif;box-shadow:none}#lv button b{font:400 19px/1.2 'Lilita One',sans-serif}#lv button[aria-pressed=true]{background:#ffe08a;box-shadow:inset 0 0 0 3px #1d1a33}#lv button:disabled{opacity:.6}#albumb{background:#ecebf2}.box details{border:2px solid #e4e2ea}.gear{display:flex;align-items:center;gap:12px;font:800 18px/1.2 Nunito,sans-serif}.gear svg{width:38px;height:38px}.gear span:last-child{margin-left:auto;text-align:right}
+#lv{display:grid;grid-template-columns:1fr 1fr;gap:10px}#lv button{background:#ecebf2;color:#1d1a33;border-radius:16px;padding:10px 8px;display:grid;gap:1px;font:800 14px/1.25 Nunito,sans-serif;box-shadow:none}#lv button b{font:400 19px/1.2 'Lilita One',sans-serif}#lv button[aria-pressed=true]{background:#ffe08a;box-shadow:inset 0 0 0 3px #1d1a33}#lv button:disabled{opacity:.6}#lv button:disabled *{pointer-events:none}#albumb{background:#ecebf2}.box details{border:2px solid #e4e2ea}.gear{display:flex;align-items:center;gap:12px;font:800 18px/1.2 Nunito,sans-serif}.gear svg{width:38px;height:38px}.gear span:last-child{margin-left:auto;text-align:right}
 </style></head><body>
 <canvas id="c" role="img" aria-label="Un chat avec une cape vole dans le ciel"></canvas>
 
@@ -313,6 +313,9 @@ try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(S.best&&!S.far)S.far=Math.round(S.best*7/130); // older records were in metres
 // Each level keeps its own position, longest flight and number of arrivals.
 if(!S.pos){S.pos=[S.km||0,0];S.fars=[S.far||0,0];S.done=[S.trips||0,0];S.lv=S.trips?1:0}
+// Level 2 opens in Paris. A save that got in earlier goes back to level 1; what it earned stays.
+function locked(){if(S.done[0]||!S.lv&&!S.pos[1]&&!S.fars[1])return false;var far=['Chambord','Bordeaux','les Pyrénées','Madrid'];S.lv=0;S.pos[1]=S.fars[1]=S.done[1]=0;S.cards=S.cards.filter(c=>!far.includes(c));return true}
+locked();
 var save=()=>{if(!Cloud||!Cloud.parent)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(Cloud)Cloud.touch()};
 // The flight. It only knows its tank, its start and the turbos and shields; the questions live below.
 var Flight=(()=>{
@@ -571,7 +574,7 @@ function menu(){
  suivi();$('own').value=S.own;picks('m');picks('d');ownBox();picks('r3');
  var a=age(S.dob);$('who').innerHTML='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#1d1a33"/><circle cx="15" cy="12" r="5" fill="#fff"/><path d="M5 26a10 9 0 0 1 20 0" fill="#fff"/></svg><span></span>';$('who').lastChild.textContent=S.nk||'Mon profil';if(a!==null)$('who').lastChild.append(el('small','',a+' ans'));$('who').setAttribute('aria-label',S.nk?'Profil de '+S.nk:'Créer mon profil');
  var at=S.pos[S.lv],L=Flight.LEVELS[S.lv],ns=nextStop(at);$('rt').innerHTML=route(at);$('albumb').textContent=`Cartes postales : ${S.cards.length} sur ${allCards().length}`;$('intro').textContent=S.n?`Prochaine étape : ${ns.n}, dans ${Math.ceil(ns.km-at)} km.`:'Réponds à 15 cartes pour remplir le réservoir, puis emmène le chat de Londres à Paris.';
- $('lv').innerHTML='';Flight.LEVELS.forEach((l,i)=>{var b=btn('',()=>{S.lv=i;save();home()}),open=!i||S.done[0];b.innerHTML=`<b>Niveau ${i+1}</b><span>${open?l.stops[0].n+' → '+l.stops[l.stops.length-1].n:'Atteins Paris pour l’ouvrir'}</span>`;b.disabled=!open;b.setAttribute('aria-pressed',S.lv==i);$('lv').append(b)});
+ $('lv').innerHTML='';Flight.LEVELS.forEach((l,i)=>{var b=el('button'),open=!i||S.done[0];b.onclick=()=>{if(!open||S.lv==i)return;S.lv=i;save();home()};b.innerHTML=`<b>Niveau ${i+1}</b><span>${open?l.stops[0].n+' → '+l.stops[l.stops.length-1].n:'Atteins Paris pour l’ouvrir'}</span>`;b.disabled=!open;b.setAttribute('aria-pressed',S.lv==i);$('lv').append(b)});
  $('cards').textContent=S.tank?'Encore 15 cartes':'Répondre aux 15 cartes';$('resume').hidden=!S.tank;$('resume').textContent=`Décoller, ${secs(S.tank)} de vol`;
  $('bag').innerHTML=`<div class="gear" style="gap:8px;flex-wrap:wrap">${ico('hint',`<span>${S.hints}</span>`)}${ico('turbo',`<span style="margin:0">${S.turbos}</span>`)}${ico('shield',`<span style="margin:0">${S.shields}</span>`)}<span>${S.done[S.lv]?L.stops[L.stops.length-1].n+' atteint '+S.done[S.lv]+' fois':''}</span></div>`;
  var l=S.log.filter(x=>x.c),d=new Set(l.map(x=>x.d)).size;$('log').textContent=l.length?`Séries de cartes : ${l.length}, sur ${plur(d,'jour')}. Vols : ${S.n}. Vol le plus long : ${Math.round(Math.max(...S.fars))} km.`:'Bonne réponse : 3 s de carburant. Trois de suite : un turbo. 4 sur 5 : un bouclier. 100 étoiles : un indice.';
@@ -726,7 +729,7 @@ async function sync(keep){
    var calm=!$('menu').hidden||!$('profil').hidden||link.rev<0&&!Q&&Flight.mode=='start';
    if(calm){var mine=take(S,GAME),theirs=r.state||{},empty=!Object.keys(theirs).length;
     if(empty){link.dirty=played(mine)?1:0}else if(link.rev<0?played(mine)>0:link.dirty){Object.assign(S,merge(mine,theirs));link.dirty=1}else Object.assign(S,theirs);
-    link.rev=r.rev;if(link.dirty)again=1;Flight.level(S.lv);menu();if(!$('profil').hidden)show('menu')}
+    if(locked())link.dirty=1;link.rev=r.rev;if(link.dirty)again=1;Flight.level(S.lv);menu();if(!$('profil').hidden)show('menu')}
   }else if(!$('menu').hidden)menu();
   localKeep();put(LK,link);note(link.dirty?'':'Progression enregistrée.');if(S.hist.length)again=1;
  }catch(e){note('Pas de connexion : la progression est gardée sur ce téléphone et partira plus tard.');again=0}
