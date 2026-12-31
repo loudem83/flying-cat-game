@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Flying Cat</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Flying Cat"><meta name="theme-color" content="#1fa3d1"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--kid:#ff8a1f;--grass:#5dbb4a;--ink:#1d1a33}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#1fa3d1;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;touch-action:manipulation}
+h1,h2,.big{font:400 42px/1.05 "Lilita One",Nunito,sans-serif;margin:0}p{margin:0}
+button{font:800 18px/1.1 Nunito,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:14px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.go{background:var(--ink);color:#fff;font:400 27px/1.1 "Lilita One",Nunito,sans-serif;border-radius:18px;padding:17px 12px;width:100%}
+[hidden]{display:none!important}svg{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+details{background:#fff;color:var(--ink);border-radius:16px;padding:4px 16px}
+summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.f{display:grid;gap:12px;padding-bottom:16px}label{display:grid;gap:4px}
+input,select,textarea{font:800 16px Nunito,sans-serif;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;width:100%;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{border:2px solid var(--ink);border-radius:12px;padding:0 12px}.pick summary{padding:8px 0;line-height:1.3}.pick h3{font:800 15px Nunito,sans-serif;margin:12px 0 2px}.pick label{display:flex;align-items:center;gap:10px;min-height:44px;line-height:1.25}.pick input{flex:none;width:22px;height:22px;padding:0;accent-color:var(--ink)}
+.h{font-size:24px}#suivi{display:grid;gap:14px}.next{font-weight:800;font-size:18px}.sk{display:grid;gap:3px}.bar{height:10px;border-radius:6px;background:#e4e2ea;overflow:hidden}.bar i{display:block;height:100%;background:#8a86a0}.s0 i{background:#d3202f}.s1 i{background:#ff8a1f}.s2 i{background:#3f9d2f}#copy{background:var(--ink);color:#fff}#undo{background:#e4e2ea}.set{background:#d9f7c4}#found{display:grid;gap:8px}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+body.fly{overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+main{position:relative}
+.low{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-top:40vh}
+#land{padding-top:14vh}#menu,#profil{padding-top:36vh}
+.box{width:100%;max-width:560px;background:#fff;border-radius:26px 26px 0 0;padding:22px 20px 28px;display:grid;gap:13px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}#who{background:#ecebf2;border-radius:22px;padding:7px 15px 7px 8px;display:flex;align-items:center;gap:8px;text-align:left;font:800 16px/1.15 Nunito,sans-serif;min-width:0}#who svg{width:30px;height:30px;flex:none}#who span{overflow:hidden;text-overflow:ellipsis}#who small{display:block;font:700 13px Nunito,sans-serif}.top h1{white-space:nowrap;font-size:38px}
+#profil fieldset{border:0;padding:0;margin:0;min-width:0}#profil label,#profil legend{font-weight:800;padding:0}#profil .dob{display:grid;grid-template-columns:1fr 1.7fr 1.3fr;gap:8px;margin-top:6px}#profil .dob select{padding:10px 6px}#profil .nm{display:grid;gap:6px}#page{font-weight:800;min-height:24px}#profil .small{font-size:14px}
+#lv{display:grid;grid-template-columns:1fr 1fr;gap:10px}#lv button{background:#ecebf2;color:#1d1a33;border-radius:16px;padding:10px 8px;display:grid;gap:1px;font:800 14px/1.25 Nunito,sans-serif;box-shadow:none}#lv button b{font:400 19px/1.2 'Lilita One',sans-serif}#lv button[aria-pressed=true]{background:#ffe08a;box-shadow:inset 0 0 0 3px #1d1a33}#lv button:disabled{opacity:.6}#albumb{background:#ecebf2}.box details{border:2px solid #e4e2ea}.gear{display:flex;align-items:center;gap:12px;font:800 18px/1.2 Nunito,sans-serif}.gear svg{width:38px;height:38px}.gear span:last-child{margin-left:auto;text-align:right}
+</style></head><body>
+<canvas id="c" role="img" aria-label="Un chat avec une cape vole dans le ciel"></canvas>
+
+<main id="par" hidden><div class="pw">
+ <div class="top"><h1>Espace parent</h1><a href="#" id="pback">Voir le jeu</a></div>
+ <p id="pmsg" role="status"></p>
+ <div id="pin"><form id="pform2" class="pc"><p>Connecte-toi pour donner les devoirs et voir la progression.</p><label>Email<input id="pe" type="email" autocomplete="username"></label><label>Mot de passe<input id="pw" type="password" autocomplete="current-password"></label><button class="dk">Se connecter</button><button type="button" id="pup">Créer un compte</button></form></div>
+ <div id="pon" hidden>
+  <div id="ptabs" role="group" aria-label="Enfant"></div>
+  <section id="pkid" class="pc"><h2 id="pname"></h2><p id="pstat"></p>
+   <div id="pcfg"></div><p id="psave" role="status"></p></section>
+  <section class="pc" id="plk"><h2 class="h">Son lien pour jouer</h2><p>Ouvre ce lien sur chaque téléphone, puis ajoute la page à l’écran d’accueil. La progression suit partout. Garde ce lien pour la famille.</p>
+   <input id="plink" readonly aria-label="Lien pour jouer"><button id="pcopy" class="dk">Copier le lien</button><button id="prenew" type="button">Remplacer ce lien</button>
+   <details><summary>Reprendre une progression</summary><div class="f"><label>Dans l’ancienne version, ouvre « Passer à la version web » en bas du menu et copie le code. Colle-le ici.<textarea id="pold" rows="3"></textarea></label><button id="pimp" class="dk">Reprendre</button></div></details></section>
+  <section class="pc" id="pinv"><h2 class="h">Parents</h2><p id="pwho"></p><button id="pinvb">Inviter l’autre parent</button><p id="pcode" role="status"></p></section>
+  <section class="pc" id="pjoin"><h2 class="h">Rejoindre une famille</h2><form id="pjform" class="f"><label>Code reçu de l’autre parent<input id="pj" autocomplete="off" autocapitalize="characters"></label><button class="dk">Rejoindre</button></form></section>
+  <details class="pc" id="pnew"><summary>Ajouter un enfant</summary><form id="kform" class="f"><label>Prénom<input id="kn" maxlength="12" autocomplete="off"></label><label>Date de naissance<input id="kd" type="date"></label><button class="dk">Ajouter</button></form></details>
+  <button id="pout">Se déconnecter</button>
+ </div></div></main>
+<style>
+body.par{background:#e9f6fb;height:auto;overflow:auto}#par{min-height:100vh}.pw{max-width:640px;margin:0 auto;padding:22px 16px 60px;display:grid;gap:16px}#par h1{font-size:36px}#par h2{font-size:30px}#par h2.h{font-size:24px}#pback{font-weight:800;color:var(--ink);padding:10px 0}
+#pon{display:grid;gap:16px}#pon[hidden],#pin[hidden],#par [hidden]{display:none}.pc{background:#fff;border-radius:22px;padding:18px;display:grid;gap:12px}details.pc{display:block;padding:4px 18px}.pc .f{display:grid;gap:12px}.pc label{display:grid;gap:6px;font-weight:800}#pcfg{display:grid;gap:12px}#pcfg h2:not(:first-child){margin-top:10px}#pcfg .pick label{display:flex}
+#par button{background:#e4e2ea;padding:12px 14px}#par button.dk{background:var(--ink);color:#fff}#par #copy{color:var(--ink)}#ptabs{display:flex;gap:8px}#ptabs button[aria-pressed=true]{background:#ffe08a}#pmsg{font-weight:800}#pmsg:empty,#psave:empty,#pcode:empty{display:none}#plink{font-size:14px}
+</style>
+
+<main id="profil" class="low" hidden><form class="box" id="pform" novalidate><h1>Mon profil</h1>
+ <label class="nm">Prénom<input id="nk" maxlength="12" autocomplete="off"></label>
+ <fieldset><legend>Date de naissance</legend><div class="dob"><select id="bd" aria-label="Jour"></select><select id="bm" aria-label="Mois"></select><select id="by" aria-label="Année"></select></div></fieldset>
+ <p id="page" aria-live="polite"></p>
+ <button class="go" type="submit">Enregistrer</button><button type="button" id="pno"></button>
+ <p class="small">Ces informations restent sur cet appareil.</p></form></main>
+
+<main id="menu" class="low"><div class="box"><div class="top"><h1>Flying Cat</h1><button id="who"></button></div>
+ <p id="intro">Réponds à 15 cartes pour remplir le réservoir, puis fais voler le chat.</p>
+ <button class="go" id="cards"></button><button class="go" id="resume" hidden></button><div id="lv" role="group" aria-label="Niveau"></div><div id="rt"></div><button id="albumb"></button><div id="bag"></div>
+ <details id="cfg"><summary>Pour le parent</summary><div class="f">
+   <h2 class="h">Devoirs de la semaine</h2><label>Colle ici le message de l’école. Les réglages se font tout seuls.<textarea id="hw" rows="4" placeholder="Préparation de la dictée : fiche O11…"></textarea></label><div id="found" role="status"></div>
+   <h2 class="h">Suivi</h2><div id="suivi"></div><button id="copy">Copier le suivi</button>
+   <h2 class="h">Réglages</h2>
+   
+   <div class="lab">Calcul mental, une ou plusieurs leçons</div><details class="pick" id="m"><summary></summary><div></div></details>
+   <div class="lab">Mots de la dictée, une ou plusieurs fiches</div><details class="pick" id="d"><summary></summary><div></div></details>
+   <label id="lw">Un mot par ligne, ou séparés par des virgules. Sans autre choix, la règle porte sur « on » et « ont ».<textarea id="own" rows="4"></textarea></label>
+   <div class="lab">Orthographe, grammaire, conjugaison, une ou plusieurs fiches</div><details class="pick" id="r3"><summary></summary><div></div></details>
+   <p id="log"></p></div></details><details id="rel"><summary>Relier ce téléphone</summary><div class="f"><label>Colle ici le lien donné dans l’espace parent.<input id="lk" autocomplete="off"></label><button id="tolink">Relier</button></div></details><p id="sync" role="status"></p><a id="topar" href="#parent">Espace parent</a></div></main>
+
+<style>
+#quiz{height:100%;min-height:540px;background:var(--kid);display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#qt{display:flex;align-items:center;gap:12px;padding:12px 14px;font:800 18px Nunito,sans-serif}.sq{width:44px;flex:none;padding:0;font-size:19px}
+#prog{flex:1;height:18px;border-radius:9px;background:#ffc98f;overflow:hidden}#prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+#zone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:8px 12px;overflow:hidden}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;max-width:540px;touch-action:none}
+.sw button{flex:none;width:68px;min-height:170px;font:400 29px "Lilita One",Nunito,sans-serif;background:#ffb163}
+.sw button.hot{background:#fff}.sw.long button{width:84px;font:800 17px/1.2 Nunito,sans-serif}.sw.xl button{width:98px;padding:4px;font:800 15px/1.2 Nunito,sans-serif}.sw.xxl button{width:104px;font-size:13px}
+.card{flex:1;max-width:280px;min-height:196px;background:#fff;border-radius:22px;display:grid;place-items:center;text-align:center;padding:10px;font:800 27px/1.25 Nunito,sans-serif;touch-action:none;cursor:grab;box-shadow:0 6px 0 #b65c0c;overflow-wrap:anywhere}
+.card.small{font-size:18px}.card.ok{background:#b9f28d}.card.no{background:#ffb3a8}
+#hint{display:flex;align-items:center;gap:8px;padding:6px 16px 6px 10px;border-radius:24px}#hint svg{width:30px;height:30px}#hint:disabled{opacity:.6;cursor:default}
+#tip{min-height:66px;max-width:480px;width:100%;text-align:center;font:800 16px/1.35 Nunito,sans-serif;display:grid;place-items:center}#tip.on{background:#fff0c4;border-radius:16px;padding:8px 14px}
+#tray{background:#fff;border-radius:26px 26px 0 0;padding:14px 16px 20px;display:grid;gap:12px}
+.fu{display:flex;align-items:center;gap:10px;font:800 17px Nunito,sans-serif}.fu svg{width:32px;height:32px}.fu div{flex:1;height:16px;border-radius:8px;background:#e4e2ea;overflow:hidden}.fu i{display:block;height:100%;background:#2f7d1f;transition:width .4s}
+#win3{display:grid;grid-template-columns:1fr 1fr;gap:10px}#win3>div{display:flex;align-items:center;gap:9px;background:#ecebf2;border-radius:16px;padding:8px 10px;font:800 16px/1.2 Nunito,sans-serif;transition:background .3s}#win3>div.got{background:#ffe08a}#win3 svg{width:38px;height:38px}#win3 small{display:block;font-size:14px}
+#toast{position:absolute;left:50%;top:70px;translate:-50%;background:var(--ink);color:#fff;border-radius:20px;padding:8px 20px 8px 12px;display:flex;align-items:center;gap:10px;font:400 26px "Lilita One",Nunito,sans-serif;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}#toast.on{opacity:1}#toast svg{width:42px;height:42px}
+@media(max-height:640px){.sw button{min-height:130px}.card{min-height:150px}#zone{gap:9px}#tray{padding:10px 14px 12px;gap:8px}}
+</style>
+<main id="quiz" hidden><div id="qt"><button class="sq" id="qq" aria-label="Quitter">✕</button><div id="prog"><i></i></div><span id="count"></span></div>
+ <div id="zone"><div id="k" style="width:100%;display:grid;justify-items:center"></div><button id="hint"></button><div id="tip" role="status"></div></div>
+ <div id="tray"><div class="fu" id="qf"></div><div id="win3"><div id="wt"></div><div id="ws"></div></div></div><div id="toast" role="status"></div></main>
+
+<main id="hangar" class="low" hidden><div class="box"><h1 id="ht">Prêt à voler</h1><div id="hg" style="display:grid;gap:10px"></div><button class="go" id="fly">Décoller</button></div></main>
+
+<style>
+#fh{position:fixed;inset:0;pointer-events:none;font:800 17px/1.35 Nunito,sans-serif}#fh button{pointer-events:auto}
+#ft{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:10px;align-items:center}
+#ff{flex:1;max-width:460px;display:flex;align-items:center;gap:9px;background:#fff;border-radius:22px;padding:8px 14px;min-height:44px}
+#ff div{flex:1;height:14px;border-radius:7px;background:#e4e2ea;overflow:hidden}#ff i{display:block;height:100%;width:100%;background:#2f7d1f}#ff.low{padding-top:8px;min-height:44px;flex-direction:row;justify-content:flex-start}#ff.low i{background:#d3202f}
+#fd{position:absolute;top:64px;right:12px;text-align:right;background:#fff;border-radius:18px;padding:7px 14px 5px}#fd b{font:400 32px/1 "Lilita One",Nunito,sans-serif;display:block}
+#fst{position:absolute;top:64px;left:12px;background:#fff;border-radius:18px;padding:5px 13px 5px 8px;display:flex;align-items:center;gap:6px;font-size:19px}#fst svg{width:28px;height:28px}
+#fm{position:absolute;top:26%;left:50%;translate:-50%;width:max-content;max-width:92vw;background:#fff;border-radius:20px;padding:9px 20px;text-align:center;font:400 29px/1.1 "Lilita One",Nunito,sans-serif;transition:opacity .3s;opacity:0}#fm.on{opacity:1}
+#fi{position:absolute;right:16px;bottom:20px;display:flex;gap:12px}#fi button{width:78px;height:78px;border-radius:39px;padding:0;position:relative;display:grid;place-items:center}#fi svg{width:50px;height:50px}#fi button:disabled{opacity:.45}
+#fi span{position:absolute;right:-2px;top:-2px;background:var(--ink);color:#fff;border-radius:14px;min-width:27px;height:27px;line-height:27px;font-size:16px}
+</style>
+<div id="fh" hidden><div id="ft"><button class="sq" id="fq" aria-label="Arrêter le vol">✕</button><div id="ff"><span>Carburant</span><div><i></i></div><span id="fs"></span></div><button class="sq" id="snd" aria-label="Couper ou remettre le son">♪</button></div>
+ <div id="fd"><b></b><span></span></div><div id="fst"></div><div id="fm" role="status"></div><div id="fi"><button id="shield" aria-label="Bouclier"></button><button id="turbo" aria-label="Turbo"></button></div></div>
+
+<main id="land" class="low" hidden><div class="box"><h1 id="et"></h1><div class="big" id="ed"></div><p id="en"></p><div id="rt2"></div><div class="gear" id="es"></div><div class="fu" id="eh"></div>
+ <button class="go" id="again">Refaire le plein : 15 cartes</button><button id="home">Terminé</button>
+ <details><summary>Pour le parent : ces 15 cartes</summary><ul id="rep" style="padding-bottom:14px"></ul></details></div></main>
+
+<style>
+.scr2{position:fixed;inset:0;background:#1d1a33b8;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.post{width:100%;max-width:440px;background:#fffdf6;border-radius:22px;overflow:hidden;display:grid;box-shadow:0 8px 0 #0004;margin:auto}
+.pic{height:210px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#1fa3d1,#cdeef0 72%,#6cbe5c 72%)}.pic.sea{background:linear-gradient(#8fdcf0 46%,#268cbe 46%,#0e4678);align-items:center}.pic.night{background:linear-gradient(#181e54,#5c5caa 76%,#4a6860 76%)}.pic svg{height:88%;width:auto;max-width:86%;margin-bottom:14px}
+.post h2{font-size:34px}.post .tx{padding:16px 20px 20px;display:grid;gap:11px;font:700 18px/1.42 Nunito,sans-serif}
+#album .list{display:grid;gap:16px;width:100%;max-width:440px;margin:auto}#album .post{box-shadow:none}#album .pic{height:150px}
+.miss{background:#ffffff26;color:#fff;border-radius:22px;padding:18px 20px;font:800 18px/1.3 Nunito,sans-serif}
+.route{width:100%;height:auto;display:block;font:800 13px Nunito,sans-serif}
+</style>
+<div id="post" class="scr2" role="dialog" aria-modal="true" aria-labelledby="pt" hidden><div class="post"><div class="pic" id="pp"></div><div class="tx"><h2 id="pt"></h2><p id="pf"></p><button class="go" id="pc">Continuer le vol</button></div></div></div>
+<div id="cape" class="scr2" role="dialog" aria-modal="true" aria-labelledby="ct" hidden><div class="post"><div class="pic night" id="ca"></div><div class="tx"><h2 id="ct">La cape de Paris !</h2><p>Tu l’as gagnée en arrivant à Paris. Elle va plus vite, brûle moins de carburant et plane mieux.</p><div id="cs"></div><button class="go" id="cx">Mettre la cape</button></div></div></div>
+<style>#ca{align-items:center}#ca svg{height:auto;width:78%;margin:0}#cs{display:grid;gap:10px}.cst{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-weight:800}.cb{grid-column:1/3;position:relative;height:14px;border-radius:7px;background:#ecebf2;overflow:hidden}.cb>*{position:absolute;top:0;bottom:0;left:0;background:#5f74d6}.cb u{background:#2f7d1f}.cb s{background:repeating-linear-gradient(90deg,#c9c6d6 0 4px,#ecebf2 4px 8px)}</style>
+<div id="album" class="scr2" role="dialog" aria-modal="true" aria-label="Cartes postales" hidden><div class="list" id="al"></div></div>
+
+<script id="data">
+// Spelling cards: [right|wrong]
+var LISTS={11:`le d[é|e]but, le débu[t|d], le si[è|é]cle, le ja[zz|z], le chan[t|d], le cham[p|t], l’Am[é|è]rique, l’Améri[qu|k]e, un escl[a|â]ve, l’A[f|ff]rique, un artis[te|t], la for[c|s]e, inv[en|an]ter, trava[ill|y]er, n[oi|oua]r, i[n|m]spiré, [qu|k]i, d[an|en]s, [qu|c]and, surtou[t|x], co[mm|m]e, [en|an]core, tr[è|é]s, trè[s|t], au[j|g]ourd’hui, aujourd’[hui|ui], quel[qu|k]efois, quelquefoi[s|t], san[s|t], un instrum[en|an]t, un instrumen[t|d], la [gu|g]itare, le pian[o|eau], la trompe[tt|t]e, la ba[tt|t]erie, le r[ô|o]le, la musi[qu|k]e, [é|è]couter, [en|an]tendre, ent[en|an]dre, ex[i|y]ster, i[m|n]portant, import[an|en]t, importan[t|d], [c|s]ertain, cert[ain|in], la po[ss|s]ibilité, la possibili[té|tée], le mu[s|z]icien, le musi[c|ss]ien, [j|g]ouer, improvi[s|z]er, i[m|n]proviser, au fur [et|est] à mesure, au fur et [à|a] mesure`,
+12:`le tem[ps|s], le t[em|en]ps, la pai[x|t], la p[ai|è]x, une [c|s]itadelle, une citade[ll|l]e, un palai[s|t], un pal[ai|è]s, un ch[â|a]teau, un chât[eau|au], l’ar[t|d], un aper[ç|c]u, un ap[e|é]rçu, la Renai[ss|s]ance, la Renaiss[an|en]ce, s’insta[ll|l]er, do[nn|n]er, mod[e|è]rne, abando[nn|n]é, a[b|bb]andonné, luxueu[x|s], [ai|e]lleurs, aille[urs|ur], m[ai|è]s, lor[s|t], la fa[ç|c]ade, la fen[ê|è]tre, la meurtri[è|é]re, le fo[ss|s]é, la pi[è|é]ce, la piè[c|ss]e, l’invit[é|è], r[em|en]placer, rempla[c|ç]er, rempla[ç|c]ant, d[é|e]fendre, déf[en|an]dre, re[c|ç]evoir, recevoi[r|re], per[c|ç]é, n[om|on]breux, nombreu[x|s], fran[ç|c]ais, françai[s|t], [é|e]tranger, étran[g|j]er, l’esca[l|ll]ier, l’escali[er|é], une h[é|è]lice, une héli[c|ss]e, la fa[ç|c]on, la perso[nn|n]e, l’inv[en|an]teur, pen[s|ss]er, de[sc|ss]endre, desc[en|an]dre, c[en|an]tral, con[ç|c]u`,
+13:`l’inv[en|an]tion, l’inven[tion|sion], l’[im|in]primerie, la p[eau|au], le moi[s|t], la m[ain|in], une a[nn|n]ée, le trava[il|ille], le min[é|è]ral, le v[é|è]gétal, la coul[eur|eure], un joy[au|eau], un [an|en]imal, fabri[qu|k]er, d[e|é]mander, médi[é|è]val, co[p|pp]ié, avan[t|d], parfoi[s|t], voi[c|s]i, plu[s|z]ieurs, plusieur[s|t], don[t|d], aoû[t|d], le cal[en|an]drier, le s[ei|ai]gneur, le ch[e|é]val, l’épo[qu|k]e, un oi[s|z]eau, un ois[eau|au], une pr[oi|oua]e, ra[pp|p]orter, repr[é|è]senter, représ[en|an]ter, a[cc|c]ompagné, acco[m|n]pagné, dre[ss|s]é, le pl[an|en], le rui[ss|s]eau, les g[en|an]s, le pay[s|z]an, le pay[s|z]age, le cham[p|t], se b[ai|è]gner, trava[ill|y]er, derni[er|é], magnifi[qu|k]e`,
+14:`un ho[mm|m]e, le monum[en|an]t, le monumen[t|d], la pie[rr|r]e, le ci[el|elle], les cieu[x|s], [é|è]lever, éno[r|rr]me, pl[an|en]té, dre[ss|s]é, longtem[ps|s], l[on|om]gtemps, c’est-[à|a]-dire, c’[est|et]-à-dire, san[s|t], et pui[s|t], alor[s|t], co[mm|m]e, jusqu’[à|a], peut-[ê|è]tre, [peut|peu]-être, tr[è|é]s, autrefoi[s|t], un ca[ill|y]ou, la r[é|è]alité, la réalit[é|ée], la haut[eur|eure], le m[è|ê]tre, la Pr[é|è]histoire, l’Anti[qu|k]ité, un [au|o]teur, la b[an|en]de dessinée, la bande de[ss|s]inée, me[s|z]urer, gro[s|t], ori[en|an]té, le sol[eil|eille], ali[gn|ni]é, r[é|è]gulièrement, réguli[è|é]rement, régulièrem[en|an]t`,
+15:`le r[oi|oua], la r[ei|è]ne, le fi[ls|s], la fi[ll|y]e, un ho[mm|m]e, une fe[mm|m]e, le prin[c|ss]e, la prince[ss|s]e, le la[c|k], le [c|s]ygne, le cy[gn|ni]e, le magi[c|s]ien, la magicie[nn|n]e, le sol[eil|eille], le priso[nn|n]ier, la prisonni[è|é]re, un sortil[è|é]ge, le sor[c|s]ier, la sorci[è|é]re, l’ensor[c|ss]eleur, l’[en|an]sorceleuse, une victi[m|mm]e, la col[è|é]re, l’a[pp|p]arence, l’appar[en|an]ce, le s[é|è]ducteur, la séductri[c|ss]e, l’étrang[er|é], l’étrang[è|é]re, d[e|é]mander, d[é|è]livrer, se pr[é|è]senter, a[cc|x]epter, compr[en|an]dre, [é|è]pouser, épou[s|z]er, d[é|è]sespéré, [j|g]eune, te[rr|r]ible, tr[an|en]sformé, acco[m|n]pagné, au-de[ss|s]us, en f[ai|è]t, lor[s|t], [qu|c]and`,
+16:`le ch[â|a]teau, le chât[eau|au], le tr[é|è]sor, le palai[s|t], la pui[ss|s]ance, la puiss[an|en]ce, le sol[eil|eille], dev[e|é]nir, m[on|om]trer, prin[c|ss]ipal, na[tion|sion]al, tr[an|en]sformé, b[eau|au], av[e|è]c, parm[i|is], le jard[in|ain], l’[en|an]semble, l’ens[em|en]ble, le par[c|k], le dom[ai|è]ne, un a[pp|p]artement, un appartem[en|an]t, la gla[c|ss]e, le mir[oi|oua]r, la gal[e|é]rie, se c[om|on]poser, ad[m|mm]irer, ro[y|i]al, magnifi[qu|k]e, fl[am|an]boyant, n[om|on]breux, nombreu[x|s], la f[ê|è]te, un arbus[te|t], la font[ai|è]ne, une a[ll|l]ée, la pel[ou|oue]se, organi[s|z]er, ta[ill|y]é, fran[ç|c]ais, origin[al|alle], g[é|è]ométrique, géométri[qu|k]e, somptueu[x|s]`,
+17:`le si[è|é]cle, la tapi[ss|s]erie, la dem[eure|eur], le froi[d|t], une s[é|è]rie, la da[m|mm]e, la licor[ne|n], un pa[nn|n]eau, un pann[eau|au], a[cc|c]rocher, prot[é|è]ger, c[om|on]porter, pr[é|è]cieux, pré[c|ss]ieux, d[é|è]coratif, décorati[f|v], médi[é|è]val, gran[d|t], au[ss|s]i, devan[t|d], de[rr|r]ière, derri[è|é]re, parfoi[s|t], [en|an]core, au[j|g]ourd’hui, [ain|in]si, la sc[è|é]ne, un [an|en]imal, la cr[é|è]ature, la serv[an|en]te, repr[é|è]senter, a[cc|c]ompagné, print[an|en]ier, c[en|an]tral, gra[c|ss]ieux, gracieu[x|s], fabuleu[x|s], [au|o]tre, un fil[m|me], un rom[an|en], un [é|è]lève, un él[è|é]ve, d[é|è]corer, an[c|s]ien, fameu[x|s], rou[ge|je]`};
+var RULES={11:{s:['on','ont'],c:['… joue du jazz ce soir.|Ici, … parle français.|Demain, … part à la mer.|À midi, … mange des crêpes.|Au cinéma, … rit beaucoup.|Parfois, … entend la mer.|… a gagné le match !|Hier, … était dix.|… dirait un chat.|Le soir, … écoute la radio.|Chut, … dort !|Avec toi, … rit toujours.','Les musiciens … du talent.|Ils … faim.|Mes amis … gagné.|Les chats … disparu.|Elles … une guitare.|Les artistes … répété.|Tes parents … raison.|Les enfants … bien ri.|Deux élèves … froid.|Les trompettes … sonné.|Ils … peur du noir.|Mes voisins … un piano.']},
+12:{s:['c','ç'],c:['une _itadelle|rempla_er|re_evoir|une piè_e|une héli_e|une gla_e|mer_i|la poli_e|une _erise|fa_ile|un es_alier|des_endre|per_é|une é_ole','la fa_ade|la le_on|un gar_on|fran_ais|re_u|con_u|un aper_u|la fa_on|rempla_ant|un gla_on|un ma_on|une balan_oire|un hame_on|nous lan_ons']},
+13:{n:'Pluriel des noms en -eau, -au et -al',tap:`un château, des *châteaus>châteaux*|un joyau, des *joyaus>joyaux*|un landau, des *landaux>landaus*|un animal, des *animals>animaux*|un bal, des *baux>bals*|un carnaval, des *carnavaux>carnavals*|un chacal, des *chacaux>chacals*|un festival, des *festivaux>festivals*|un récital, des *récitaux>récitals*|un régal, des *régaux>régals*|un cheval, des *chevals>chevaux*|un journal, des *journals>journaux*|un oiseau, des *oiseaus>oiseaux*|un ruisseau, des *ruisseaus>ruisseaux*|un tuyau, des *tuyaus>tuyaux*|un minéral, des *minérals>minéraux*|un végétal, des *végétals>végétaux*|un bateau, des *bateaus>bateaux*|une peau, des *peaus>peaux*`},
+14:{n:'Pluriel des noms en -eu et -ou',tap:`un pieu, des *pieus>pieux*|un feu, des *feus>feux*|un lieu, des *lieus>lieux*|un jeu, des *jeus>jeux*|un cheveu, des *cheveus>cheveux*|un neveu, des *neveus>neveux*|un pneu, des *pneux>pneus*|un bleu, des *bleux>bleus*|un trou, des *troux>trous*|un clou, des *cloux>clous*|un kangourou, des *kangouroux>kangourous*|un cou, des *coux>cous*|un verrou, des *verroux>verrous*|un bijou, des *bijous>bijoux*|un caillou, des *caillous>cailloux*|un chou, des *chous>choux*|un genou, des *genous>genoux*|un hibou, des *hibous>hiboux*`},
+15:{n:'Féminin des noms',tap:`un ami, une *amis>amie*|un voisin, une *voisinne>voisine*|un spectateur, une *spectateuse>spectatrice*|un acteur, une *acteuse>actrice*|un directeur, une *directeuse>directrice*|un séducteur, une *séducteuse>séductrice*|un danseur, une *dansrice>danseuse*|un chanteur, une *chantrice>chanteuse*|un vendeur, une *vendrice>vendeuse*|un caissier, une *caissiere>caissière*|un sorcier, une *sorcierre>sorcière*|un prisonnier, une *prisonnierre>prisonnière*|un étranger, une *étrangerre>étrangère*|un musicien, une *musiciene>musicienne*|un magicien, une *magiciene>magicienne*|un gardien, une *gardiene>gardienne*|un lion, une *lione>lionne*|un prince, une *princese>princesse*|un tigre, une *tigrese>tigresse*|un photographe, une *photographee>photographe*`},
+16:{n:'Pluriel des adjectifs',tap:`des arbustes *géométrique>géométriques*|de *beaus>beaux* bassins|des pulls *gri>gris*|des bijoux *précieus>précieux*|des dessins *originals>originaux*|des jardins *royals>royaux*|des parcs *nationals>nationaux*|des châteaux *médiévals>médiévaux*|des arbustes *taillé>taillés*|de *nouveaus>nouveaux* amis|des palais *magnifique>magnifiques*|de *nombreus>nombreux* arbres|des murs *épai>épais*|des points *principals>principaux*|des salons *somptueus>somptueux*|des miroirs *rond>ronds*|des repas *familials>familiaux*|des enfants *heureus>heureux*`},
+17:{n:'Féminin des adjectifs',tap:`une dame *puissant>puissante*|une *bele>belle* licorne|une dame *amoureux>amoureuse*|une dame *coquete>coquette*|une licorne *fantastiquee>fantastique*|une pierre *précieux>précieuse*|une tapisserie *anciene>ancienne*|une danseuse *gracieux>gracieuse*|une histoire *fabuleux>fabuleuse*|une *grand>grande* salle|une robe *bleu>bleue*|une prairie *fleuri>fleurie*|une place *central>centrale*|une ville *médiéval>médiévale*|une plante *décoratif>décorative*|une *fameux>fameuse* histoire|une *nouvele>nouvelle* robe|une *gentile>gentille* servante|une licorne *blanc>blanche*`}};
+// Round 3 packs for grammar weeks, converted from the earlier question table. In "tap", *wrong>right* marks the gap.
+var PACKS={
+G1:{n:'GRAM 1 : types et formes de phrases',q:`Où vas-tu ?>interrogative/impérative|Est-ce que tu viens ?>interrogative/déclarative|Qui a mangé le gâteau ?>interrogative/déclarative|As-tu fini ton livre ?>interrogative/impérative|Ferme la porte.>impérative/déclarative|Range ta chambre !>impérative/interrogative|Écoutez bien la consigne.>impérative/déclarative|Viens ici tout de suite !>impérative/déclarative|Le chat dort.>déclarative/impérative|Il pleut depuis ce matin.>déclarative/interrogative|Nous partons demain.>déclarative/impérative|Paris est une grande ville.>déclarative/interrogative|Je ne mange pas.>négative/affirmative|Il ne vient jamais.>négative/affirmative|Elle n’a plus faim.>négative/affirmative|Tu joues bien.>affirmative/négative|Comme il fait beau !>exclamative/négative|Que c’est bon !>exclamative/négative`},
+G2:{n:'GRAM 2 : phrase simple ou complexe',s:['simple','complexe'],c:['Je vais à l’école.|Le chat noir dort sur le canapé.|Demain, nous partirons à la mer.|Mon frère et ma sœur jouent ensemble.|Il veut manger une pomme.|Dans le jardin, les oiseaux chantent.|Elle a fini son livre.|Les enfants courent très vite.','Il pleut et je rentre.|Je mange car j’ai faim.|Elle rit, il pleure.|Tu joues mais je travaille.|Le chien aboie quand le facteur passe.|Je sais que tu viens.|Il fait froid, donc je mets mon manteau.|Nous chantons et nous dansons.']},
+G3:{n:'GRAM 3 : trouver le sujet',s:['sujet','pas le sujet'],c:['« Le vieux bûcheron » coupe du bois.|Où vont « les enfants » ?|« Elle » range ses affaires.|Dans le pré gambadent « les agneaux ».|« Le chien de ma voisine » aboie.|« Nager » est agréable.|Pouvez-« vous » m’aider ?|« Léa et Marc » travaillent.','Le bûcheron coupe « du bois ».|Elle range « ses affaires ».|« Demain », nous partirons.|« Dans la forêt », il marche.|Le chien « aboie ».|Nous préparons « une galette ».|Il parle « à son ami ».|« Ce matin », le canari chante.']},
+G4:{n:'GRAM 4 : adjectif ou complément du nom',s:['adjectif','complément du nom'],c:['un « vieux » château|une robe « rouge »|un chat « amusant »|une « jolie » maison|un jardin « fleuri »|un « grand » arbre|une histoire « drôle »|des oiseaux « colorés »','une robe « de fête »|un gâteau « au chocolat »|une machine « à laver »|le chien « de Léa »|une tasse « à café »|un collier « en or »|la porte « du jardin »|une nuit « sans étoiles »']},
+G5:{n:'GRAM 5 : nature ou fonction',s:['nature','fonction'],c:['nom commun|nom propre|verbe|adjectif|adverbe|déterminant|pronom personnel|préposition','sujet|COD|COI|attribut du sujet|complément circonstanciel|complément du nom|épithète|COS']},
+G6:{n:'GRAM 6 : compléments circonstanciels',q:`Je rentre « demain ».>temps/lieu|Il joue « dans le jardin ».>lieu/temps|Elle parle « doucement ».>manière/cause|Il tousse « à cause du froid ».>cause/manière|« Ce matin », il pleut.>temps/manière|Nous dînons « chez mamie ».>lieu/cause|Il court « très vite ».>manière/temps|Elle rit « parce qu’il est drôle ».>cause/temps|« Depuis lundi », il neige.>temps/cause|Le chat dort « sur le lit ».>lieu/manière|Il écoute « avec attention ».>manière/lieu|On reste ici « à cause de la pluie ».>cause/lieu|Nous partirons « en été ».>temps/lieu|Il habite « à Londres ».>lieu/temps`},
+G7:{n:'GRAM 7 : les déterminants',q:`« mon » vélo>possessif/démonstratif|« ce » vélo>démonstratif/possessif|« cette » fleur>démonstratif/possessif|« ses » amis>possessif/démonstratif|« ces » amis>démonstratif/possessif|« leur » maison>possessif/démonstratif|« cet » arbre>démonstratif/possessif|« nos » livres>possessif/démonstratif|« le » chat>article défini/article indéfini|« un » chat>article indéfini/article défini|« les » enfants>article défini/article indéfini|« une » idée>article indéfini/article défini|« l’ » école>article défini/article indéfini|aller « au » village>à + le/à + les|une tarte « aux » fraises>à + les/à + le|parler « du » lac>de + le/de + les`},
+G9:{n:'GRAM 9 : pronoms personnels',q:`Papa lit le livre. Il … lit.>le/lui|Je parle à Léa. Je … parle.>lui/la|Tu ranges tes affaires. Tu … ranges.>les/leur|Je parle à mes amis. Je … parle.>leur/les|Léa et Zoé jouent. … jouent.>Elles/Ils|Marc et Léa jouent. … jouent.>Ils/Elles|Mon frère et moi jouons. … jouons.>Nous/Vous|Toi et lui jouez. … jouez.>Vous/Ils|Elle mange la pomme. Elle … mange.>la/lui|Je vais à Paris. J’… vais.>y/en|Il revient de Rome. Il … revient.>en/y|Nous aimons les chats. Nous … aimons.>les/leur|Il téléphone à sa mère. Il … téléphone.>lui/la|Elle écrit à ses cousins. Elle … écrit.>leur/les`},
+G10:{n:'GRAM 10 : les prépositions',s:['préposition','autre mot'],c:['Il dort « sous » la table.|Je viens « avec » toi.|Elle part « sans » moi.|une tasse « à » café|Le chat est « sur » le lit.|Nous allons « chez » lui.|un cadeau « pour » toi|Il passe « par » la forêt.|Je marche « vers » la mer.|une bague « en » or','Il dort « et » il ronfle.|Je viens « souvent ».|« Cette » table est haute.|Elle part « demain ».|Le chat est « petit ».|Il court « vite ».|Nous « allons » au parc.|« Mon » cadeau est beau.|Je mange « mais » j’ai encore faim.|Il fait « très » froid.']},
+G11:{n:'GRAM 11 : attribut du sujet ou COD',s:['attribut','COD'],c:['Théo devient « grand ».|Cette fleur est « jolie ».|Il semble « fatigué ».|Léa sera « médecin ».|Le ciel reste « gris ».|Tu as l’air « content ».|Mon père est « un bon cuisinier ».|Ils paraissent « surpris ».','Théo mange « une pomme ».|Léa cueille « une fleur ».|Il porte « un sac ».|Léa voit « le médecin ».|Je regarde « le ciel ».|Tu lis « un livre ».|Mon père appelle « le cuisinier ».|Ils ouvrent « la porte ».']},
+G12:{n:'GRAM 12 : conjonctions de coordination',q:`Je mange … j’ai faim.>car/mais|Il est petit … fort.>mais/car|Veux-tu du thé … du lait ?>ou/donc|Paul … Léa jouent ensemble.>et/car|Il pleut, … je prends mon parapluie.>donc/ni|Je n’ai ni faim … soif.>ni/mais|Il voulait venir, … il est malade.>mais/ou|Elle se couche … elle est fatiguée.>car/ou|J’ai tout fini, … je peux jouer.>donc/ni|le mot « mais »>conjonction/préposition|le mot « dans »>préposition/conjonction|le mot « or »>conjonction/préposition|le mot « avec »>préposition/conjonction|le mot « ni »>conjonction/préposition|le mot « pour »>préposition/conjonction|le mot « car »>conjonction/adverbe`},
+C1:{n:'CONJ 1 : passé, présent ou futur',q:`Hier, j’ai couru.>passé/présent|Demain, je courrai.>futur/passé|Maintenant, je cours.>présent/futur|Autrefois, on vivait sans télé.>passé/futur|Il finira bientôt.>futur/passé|Nous chantions.>passé/présent|Vous mangez.>présent/passé|Elle avait fini.>passé/futur|Ils iront à Lyon.>futur/présent|Tu prends le bus.>présent/futur|Il regarda le ciel.>passé/futur|Je serai prêt.>futur/présent`},
+C3:{n:'CONJ 3 : présent, 1er groupe',v:[0,'e']},
+C4:{n:'CONJ 4 : présent, 2e groupe',v:[0,'i']},
+C5:{n:'CONJ 5 : présent, être et avoir',v:[0,'a']},
+C6:{n:'CONJ 6 : présent, faire, aller, dire…',v:[0,'x']},
+C7:{n:'CONJ 7 : imparfait, 1er groupe',v:[1,'e']},
+C8:{n:'CONJ 8 : imparfait, 2e groupe',v:[1,'i']},
+C9:{n:'CONJ 9 : imparfait, être et avoir',v:[1,'a']},
+C10:{n:'CONJ 10 : imparfait, faire, aller, dire…',v:[1,'x']},
+C11:{n:'CONJ 11 : passé composé',v:[3,'eiax']},
+C12:{n:'CONJ 12 : plus-que-parfait',v:[5,'eiax']},
+C13:{n:'CONJ 13 : futur, 1er et 2e groupes',v:[2,'ei']},
+C14:{n:'CONJ 14 : futur, être et avoir',v:[2,'a']},
+C15:{n:'CONJ 15 : futur, faire, aller, dire…',v:[2,'x']},
+C16:{n:'CONJ 16 : passé simple, 1er et 2e groupes',v:[4,'ei']},
+C17:{n:'CONJ 17 : passé simple, être et avoir',v:[4,'a']},
+C18:{n:'CONJ 18 : passé simple, faire, aller, dire…',v:[4,'x']},
+C2:{n:'CONJ 2 : verbes en -ir, 2e ou 3e groupe',s:['2e groupe','3e groupe'],c:['obéir|guérir|ralentir|bondir|applaudir|agir|remplir|finir|arrondir|avertir|trahir|réfléchir|grossir|salir|fleurir|choisir|envahir|nourrir','partir|venir|courir|dormir|sentir|fuir|servir|offrir|ouvrir|sortir|tenir|mourir|cueillir|couvrir|mentir|découvrir']},
+C2b:{n:'CONJ 2 : conjugué ou infinitif',s:['conjugué','infinitif'],c:['Elle « aime » chanter sous la pluie.|Il « veut » apprendre la guitare.|Nous « adorons » regarder les étoiles.|Ramasser des champignons « est » agréable.|Papa « décide » d’emmener les enfants au parc.|Les enfants « commencent » à dessiner.|Il « savait » que nous allions arriver en retard.|Le train « arrivera » bientôt.|Nous « aimions » jouer dehors.|« Pouvez »-vous m’expliquer cet exercice ?','Elle aime « chanter » sous la pluie.|Il veut « apprendre » la guitare.|Nous adorons « regarder » les étoiles.|« Ramasser » des champignons est agréable.|Papa décide d’« emmener » les enfants au parc.|Les enfants commencent à « dessiner ».|Nous allions « arriver » en retard.|« Écouter » est une qualité importante.|Nous aimions « jouer » dehors.|Pouvez-vous m’« expliquer » cet exercice ?']},
+G8:{n:'GRAM 8 : COD ou COI',s:['COD','COI'],c:['Le chat mange « une souris ».|Elle lit « un magazine ».|Nous regardons « un film ».|Le dompteur caresse « son lion ».|Nous avons perdu « nos gants ».|Le bûcheron abat « un grand arbre ».|Elle caresse « son canari » avec douceur.|Nous avons trouvé « une enveloppe ».|Les enfants dessinent « un arc-en-ciel ».|Ma sœur a perdu « son collier en or ».|Elle range « la vaisselle » chaque soir.|Le boulanger prépare « des galettes ».','Il parle « à sa maman ».|Elle pense « à ses vacances ».|Nous obéissons « à nos parents ».|Il se souvient « de ses vacances ».|Elle téléphone « à son ami ».|Nous nous souvenons « de cette comptine ».|Elle parle « à son meilleur ami ».|Le chat ressemble « à un tigre ».|Nous nous souvenons « de cette journée ».|Il obéit toujours « à ses parents ».|Il rêve « d’une vie meilleure ».|Mon frère joue « du violon ».']},
+G6b:{n:'GRAM 4 et 6 : complément du nom ou CC',s:['du nom','CC'],c:['Le chien « de mon voisin » aboie.|Il utilise une hache « en acier ».|Elle a reçu un collier « en or ».|J’ai une brosse « à dents ».|Il porte des chaussures « sans lacets ».|Voici une boîte « de peinture ».|Je lave une tasse « à café ».|Elle a un manteau « de fourrure ».|J’allume la lampe « de chevet ».|J’entends le chant « du coq ».|C’est la trousse « de Lucas ».|J’écoute le bruit « de la rue ».','Les enfants jouent « dans le jardin ».|« Ce matin », le canari chantait.|Il coupe du bois « courageusement ».|« Depuis lundi », il pleut.|Elle range ses affaires « dans sa chambre ».|Le dompteur avance « lentement ».|« Chaque matin », nous arrosons les plantes.|Nous arrosons les plantes « avec soin ».|La tortue avance « sur le chemin ».|« Demain », nous partirons.|Ils passeront leur examen « à l’école ».|Papa lit une histoire « doucement ».']},
+G13:{n:'GRAM 13 : adverbe ou adjectif',s:['adverbe','adjectif'],c:['rapidement|demain|très|vite|doucement|correctement|attentivement|courageusement|dehors|silencieusement|vraiment|heureusement|tellement|longtemps','délicieux|rapide|attentif|courageux|mystérieuse|silencieux|féroce|étonnant|intelligent|affectueuse|lourd|brillante|furieux|heureuse']},
+ACC:{n:'Les accords',tap:`Elle porte une robe *élégant>élégante* pour la fête.|Ces animaux *féroce>féroces* vivent dans le désert.|Des marguerites *blanc>blanches* et des roses rouges ornent la table.|Nous avons *mangés>mangé* des framboises.|Les filles sont *tombé>tombées* dans la cour.|Ma sœur est *venus>venue* me rendre visite.|Mes parents sont partis et ma sœur est *resté>restée* à la maison.|Les garçons sont montés et les filles sont *descendus>descendues* .|Les agneaux de la ferme *gambade>gambadent* dans le pré.|Le petit garçon a trouvé un vieux coffre *mystérieuse>mystérieux* .|Ma grand-mère est une femme *intelligent>intelligente* et courageuse.|Les enfants jouent avec des *caillous>cailloux* dans le jardin.|Dans ces *bocals>bocaux* , il y a des cailloux brillants.|Les arcs-en-ciel apparaissent après les orages *hivernal>hivernaux* .|Des chevaux blancs et des taureaux *noir>noirs* courent dans les prés.|Il a acheté des chaussures *neufs>neuves* .|Les oiseaux *s’envole>s’envolent* au printemps.|Les garçons sont *venues>venus* à la fête.|Il marche *lentements>lentement* dans le couloir.`}};
+// Conjugation cards are computed from rules, not stored
+var verbCard=(()=>{
+var T=['présent','imparfait','futur','passé composé','passé simple','plus-que-parfait'];
+var PR=['je','tu','il','nous','vous','ils'];
+var ER='jouer regarder crier plier oublier lancer avancer commencer manger ranger nager plonger trouver gagner sauter marcher attraper chanter'.split(' ');
+var IR='finir remplir ralentir agir réussir choisir grandir rugir bondir réfléchir'.split(' ');
+// présent | imparfait stem | futur stem | passé simple | participe
+var X={
+ 'être':['suis es est sommes êtes sont','ét','ser','fus fus fut fûmes fûtes furent','été'],
+ 'avoir':['ai as a avons avez ont','av','aur','eus eus eut eûmes eûtes eurent','eu'],
+ 'faire':['fais fais fait faisons faites font','fais','fer','fis fis fit fîmes fîtes firent','fait'],
+ 'aller':['vais vas va allons allez vont','all','ir','allai allas alla allâmes allâtes allèrent','allé'],
+ 'dire':['dis dis dit disons dites disent','dis','dir','dis dis dit dîmes dîtes dirent','dit'],
+ 'venir':['viens viens vient venons venez viennent','ven','viendr','vins vins vint vînmes vîntes vinrent','venu'],
+ 'vouloir':['veux veux veut voulons voulez veulent','voul','voudr','voulus voulus voulut voulûmes voulûtes voulurent','voulu'],
+ 'pouvoir':['peux peux peut pouvons pouvez peuvent','pouv','pourr','pus pus put pûmes pûtes purent','pu'],
+ 'voir':['vois vois voit voyons voyez voient','voy','verr','vis vis vit vîmes vîtes virent','vu'],
+ 'prendre':['prends prends prend prenons prenez prennent','pren','prendr','pris pris prit prîmes prîtes prirent','pris']};
+var IMP='ais ais ait ions iez aient'.split(' '),FUT='ai as a ons ez ont'.split(' ');
+var soft=(r,e)=>/^[aoâ]/.test(e)?(/g$/.test(r)?r+'e':r.replace(/c$/,'ç')):r; // mangeons, lançons
+function form(v,t,i,fem){
+ var x=X[v],er=ER.includes(v),r=v.slice(0,-2),e;
+ if(t==3||t==5){
+  var be=v=='aller'||v=='venir',pp=x?x[4]:er?r+'é':r+'i';
+  if(be)pp+=(fem?'e':'')+(i>2?'s':'');
+  return form(be?'être':'avoir',t==3?0:1,i)+' '+pp;
+ }
+ if(x)return t==0?x[0].split(' ')[i]:t==1?x[1]+IMP[i]:t==2?x[2]+FUT[i]:x[3].split(' ')[i];
+ if(t==2)return v+FUT[i];
+ if(er){e=(t==0?'e es e ons ez ent':t==1?IMP.join(' '):'ai as a âmes âtes èrent').split(' ')[i];return soft(r,e)+e}
+ return r+(t==0?'is is it issons issez issent'.split(' ')[i]:t==1?'iss'+IMP[i]:'is is it îmes îtes irent'.split(' ')[i]);
+}
+var rnd=n=>Math.floor(Math.random()*n);
+function traps(v,t,i,fem,ok){ // the mistakes children really make
+ var o=[],r=v.slice(0,-2);
+ if(/ç/.test(ok))o.push(ok.replace('ç','c'));
+ if(/ge[aoâ]/.test(ok))o.push(ok.replace(/ge([aoâ])/,'g$1'));
+ if(t==1&&/iions|iiez/.test(ok))o.push(ok.replace('ii','i'));
+ if(t==2&&/ier$/.test(v))o.push(ok.replace('ier','ir'));
+ if(IR.includes(v)&&t==0&&i>2)o.push(r+['ons','ez','ent'][i-3]);
+ if(v=='faire'&&t==0&&i==4)o.push('faisez');
+ if(v=='dire'&&t==0&&i==4)o.push('disez');
+ if((t==3||t==5)&&(v=='aller'||v=='venir')){o.push(form(v,t,i,!fem));o.push(ok.replace(/s$/,'')+(i>2?'':'s'))}
+ else if(t==3||t==5){if(ER.includes(v))o.push(ok.replace(/é$/,'er'));if(i>2&&!/s$/.test(ok))o.push(ok+'s')}
+ return o;
+}
+return(t,sets)=>{
+ var g=pick([...sets]),v=pick({e:ER,i:IR,a:['être','avoir'],x:Object.keys(X).slice(2)}[g]),be=(v=='aller'||v=='venir')&&(t==3||t==5),i=be?pick([2,5]):rnd(6),fem=(i==2||i==5)&&Math.random()<.5,ok=form(v,t,i,fem);
+ var a=traps(v,t,i,fem,ok).filter(x=>x!=ok),b=[0,1,2,3,4,5].map(j=>form(v,t,j,fem)).concat([0,1,2].map(u=>form(v,u,i,fem))).filter(x=>x!=ok),bad=pick(a.length&&Math.random()<.6?a:b);
+ var p=fem?(i==2?'elle':'elles'):PR[i];p=p=='je'&&/^[aeiouéê]/.test(ok)?'j’':p+' ';
+ return{t:p+'… ('+v+', '+T[t]+')',ok:ok,bad:bad,full:p+ok+' ('+T[t]+')'}}})();
+var MENTAL='Additionner sans retenue|Additionner avec retenue|Ajouter 9, 99, 999|Soustraire 9, 99, 999|Soustraire sans retenue|Multiplier par 10, 100, 1 000|Multiplier par 20, 300, 4 000|Double, moitié, triple, tiers|Compléter une suite|Décomposer une multiplication|Chercher le complément|Multiples et diviseurs|Diviser sans reste|Diviser avec reste|Diviser par 10, 100, 1 000'.split('|');
+var R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+var mix=a=>{a=a.slice();for(var i=a.length;i>1;){var j=R(0,--i);[a[i],a[j]]=[a[j],a[i]]}return a};
+// n is a whole number standing for n / 10^d, so there is no rounding error
+var dec=(n,d)=>{while(d<0){n*=10;d++}var s=String(n).padStart(d+1,'0'),a=s.slice(0,s.length-d),b=d?s.slice(-d).replace(/0+$/,''):'';return a.replace(/\B(?=(\d{3})+$)/g,'\u202f')+(b?','+b:'')};
+var F=n=>dec(n,0),val=s=>s===''?NaN:Number(s.replace(/[\s\u202f]/g,'').replace(',','.'));
+function calc(t,h){ // t: lesson 1 to 15, h: harder numbers for the parent
+ var a,b,c,x=[0,0],i,r=(q,n)=>({q:q,a:F(n)});
+ switch(t){
+ case 1:case 5:for(i=0;i<(h?4:pick([2,3]));i++){a=R(i||1?1:0,8);b=t==1?R(0,9-a):R(0,a);x=[x[0]*10+a,x[1]*10+b]}
+  if(!x[1]||t==5&&x[0]==x[1])return calc(t,h);return t==1?r(F(x[0])+' + '+F(x[1]),x[0]+x[1]):r(F(x[0])+' − '+F(x[1]),x[0]-x[1]);
+ case 2:do{a=h?R(250,999):R(25,390);b=h?R(150,899):R(16,190)}while(a%10+b%10<10);return r(a+' + '+b,a+b);
+ case 3:c=pick([9,99,999]);a=h?R(1200,9800):R(23,c==999?4900:890);return r(F(a)+' + '+c,a+c);
+ case 4:c=pick([9,99,999]);a=h?R(2100,9800):R(c+20,c==999?5900:950);return r(F(a)+' − '+c,a-c);
+ case 6:case 15:c=R(1,3);b=t==6?R(0,h?3:1):R(0,h?2:1);do{a=R(12,h?9999:999)}while(a%10==0);
+  if(t==15&&!h&&Math.random()<.5){a=R(2,99)*Math.pow(10,c);b=0}
+  return{q:dec(a,b)+(t==6?' × ':' : ')+F(Math.pow(10,c)),a:dec(a,t==6?b-c:b+c)};
+ case 7:i=pick([[2,10],[3,100],[4,1000],[2,100],[3,10]]);c=i[0]*i[1];a=h?R(16,95):R(4,25);return r(a+' × '+F(c),a*c);
+ case 8:i=R(0,3);a=h?R(45,350):R(8,60);return[r('Double de '+a,a*2),r('Moitié de '+a*2,a),r('Triple de '+a,a*3),r('Tiers de '+a*3,a)][i];
+ case 9:c=h?R(12,48):pick([4,6,7,8,9,11,12,15]);if(Math.random()<.5)c=-c;a=c<0?R(4,h?20:12)*-c+R(1,40):R(10,h?400:90);return r([a,a+c,a+2*c].map(F).join(', ')+', … ?',a+3*c);
+ case 10:a=h?R(14,49):R(11,25);b=h?R(13,39):pick([11,12,13,15,20,21]);return r(a+' × '+b,a*b);
+ case 11:if(R(0,3)==0){a=h?R(101,989):R(11,95);if(a%10==0)a++;return{q:dec(a,h?2:1)+' + … = 10',a:dec((h?1000:100)-a,h?2:1)}}c=h?pick([700,1000,2000]):pick([50,100,100,300]);a=R(Math.ceil(c/9),c-6);return r(a+' + … = '+F(c),c-a);
+ case 12:b=h?pick([12,13,15,17,18]):R(3,9);if(Math.random()<.5){c=R(3,9)*b+R(1,b-1);return r('Le multiple de '+b+' juste après '+c,Math.ceil(c/b)*b)}c=R(3,12);return r(b+' × … = '+b*c,c);
+ case 13:b=h?R(11,25):R(3,9);a=R(3,h?20:12);return r(F(a*b)+' : '+b,a);
+ case 14:b=h?R(11,19):R(3,9);c=R(1,b-1);a=R(2,h?12:9)*b+c;return r('Le reste de '+a+' : '+b,c);
+ }}
+var parse=t=>[...new Set(t.replace(/['`]/g,'’').normalize('NFC').split(/[,;\n]+/).map(s=>s.trim().replace(/\s+/g,' ')).filter(s=>s&&s.length<=26))];
+var fill=c=>c.replace(/\[(.*?)\|.*?\]/,'$1');
+// For "Ma liste", a gap is put where children often hesitate. Wrong spellings that are real words are refused.
+var REAL=new Set('sens panser poison désert ballade amande ancre tante tente cousin case base ruse vile cane date tache cote ou a du sur mur jeune pécheur pêcheur mètre maître sont son mes mais cent sans dans vent ville balade dessert amende encre'.split(' '));
+var TRAPS=[[/ss/,'s'],[/tt/,'t'],[/nn/,'n'],[/ll/,'l'],[/mm/,'m'],[/pp/,'p'],[/ff/,'f'],[/rr/,'r'],[/ç/,'c'],[/è/,'é'],[/ê/,'è'],[/é(?=.)/,'è'],[/â/,'a'],[/ô/,'o'],[/ph/,'f'],[/qu/,'k'],[/eau/,'au'],[/tion/,'sion'],[/ain/,'in'],[/en(?=[bcdfgjlpqrstvz])/,'an'],[/an(?=[bcdfgjlpqrstvz])/,'en'],[/x$/,'s'],[/y/,'i'],[/gu(?=[ei])/,'g'],[/g(?=[ei])/,'j'],[/c(?=[ei])/,'s'],[/(?<=[aeiou])s(?=[aeiou])/,'z'],[/(?<=[aeiou])[ltnrpm](?=[aeiou])/,'$&$&'],[/t$/,'d'],[/d$/,'t'],[/s$/,'t']];
+function gaps(w){var m=w.match(/^(le |la |les |un |une |des |l’|s’|se )(?=.)/i),pre=m?m[0]:'',k=w.slice(pre.length),o=[];
+ TRAPS.forEach(t=>{var x=k.match(t[0]);if(!x)return;var bad=x[0].replace(new RegExp('.+'),t[1].replace(/\$&/g,x[0])),i=x.index,v=k.slice(0,i)+bad+k.slice(i+x[0].length);if(!REAL.has(v.toLowerCase()))o.push(pre+k.slice(0,i)+'['+x[0]+'|'+bad+']'+k.slice(i+x[0].length))});return o.slice(0,4)}
+// Which difficulty a spelling card tests, from its [right|wrong] pair
+function kind(c){var m=c.match(/\[(.*?)\|(.*?)\]/),a=m[1],b=m[2],flat=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,''),one=x=>x.replace(/(.)\1/g,'$1');
+ if(!/ç/.test(a+b)&&flat(a)==flat(b))return'accents';if(one(a)==one(b))return'lettres doubles';if(c.endsWith(']')&&a.length==1)return'lettre finale muette';
+ if(/^(c|ç|s|ss|sc)$/.test(a)&&/^(c|ç|s|ss)$/.test(b))return'son [s] : c, ç, s, ss';if(/^([aeiou]|ai)?[nm]$/.test(a)&&/^([aeiou]|ai)?[nm]$/.test(b))return'an, en, in, n ou m';return'autres pièges'}
+// A believable wrong answer for each sum
+function wrong(t,a){
+ var x=a.replace(/\u202f/g,''),d=(x.split(',')[1]||'').length,n=Number(x.replace(',','')),z=1;
+ if(t==6||t==15||(t==7&&Math.random()<.5))return dec(n,d+(Math.random()<.5&&n*10<1e8?-1:1));
+ while(!d&&n&&n%(z*10)==0&&z<1000)z*=10;
+ var o=({2:[-10,-10,-100,10],3:[1,2,-10],4:[-1,-2,10],7:[z,-z,2*z],8:[-10,10,2,-2],10:[10,-10,20,-20,2]})[t]||(t==1||t==5?[10,-10,1,-1]:t==9||t==11?[1,-1,10,-10]:[1,-1,2,-2]);
+ o=o.map(v=>n+v).filter(v=>v>=0&&v!=n);return dec(o.length?pick(o):n+1,d);
+}
+</script>
+<script>
+var $=i=>document.getElementById(i),G=null,KEY='tire-la-corde-1'; // same key as the rope version, so settings and tracking carry over
+var ART={"cat": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"460\" height=\"300\" viewBox=\"0 0 230 150\"><path d=\"M126 60C84 30 40 34 4 20C16 42 4 54 0 74C24 74 30 90 26 108C60 100 92 100 122 92Z\" fill=\"#c41c31\"><\/path><path d=\"M126 64C90 48 54 52 18 44C28 56 22 64 16 72C52 72 90 82 122 86Z\" fill=\"#e0344a\"><\/path><path d=\"M62 98C36 104 26 122 40 132\" fill=\"none\" stroke=\"#c95500\" stroke-width=\"11\" stroke-linecap=\"round\"><\/path><path d=\"M76 104L48 112M88 112L62 126\" stroke=\"#c95500\" stroke-width=\"15\" stroke-linecap=\"round\"><\/path><ellipse cx=\"112\" cy=\"90\" rx=\"50\" ry=\"27\" fill=\"#ff8a1f\"><\/ellipse><path d=\"M76 100Q112 124 146 102Q112 108 76 100Z\" fill=\"#ffe0b8\"><\/path><path d=\"M140 100L206 92\" stroke=\"#ff8a1f\" stroke-width=\"16\" stroke-linecap=\"round\"><\/path><circle cx=\"210\" cy=\"91\" r=\"11\" fill=\"#c95500\"><\/circle><path d=\"M134 46L130 12L156 32ZM172 36L188 8L192 42Z\" fill=\"#c95500\"><\/path><ellipse cx=\"162\" cy=\"62\" rx=\"39\" ry=\"33\" fill=\"#ff8a1f\"><\/ellipse><path d=\"M154 30l2 12M166 29l-1 12\" stroke=\"#c95500\" stroke-width=\"5\" stroke-linecap=\"round\"><\/path><path d=\"M124 56L198 58\" stroke=\"#5b3a1e\" stroke-width=\"8\"><\/path><circle cx=\"156\" cy=\"58\" r=\"16\" fill=\"#5b3a1e\"><\/circle><circle cx=\"186\" cy=\"58\" r=\"14\" fill=\"#5b3a1e\"><\/circle><circle cx=\"156\" cy=\"58\" r=\"11.5\" fill=\"#dff6fb\"><\/circle><circle cx=\"186\" cy=\"58\" r=\"10\" fill=\"#dff6fb\"><\/circle><circle cx=\"160\" cy=\"58\" r=\"6\" fill=\"#1d1a33\"><\/circle><circle cx=\"189\" cy=\"58\" r=\"5.5\" fill=\"#1d1a33\"><\/circle><path d=\"M170 74h9l-4 5z\" fill=\"#e8527a\"><\/path><path d=\"M164 82Q174 90 184 81\" fill=\"none\" stroke=\"#1d1a33\" stroke-width=\"3.4\" stroke-linecap=\"round\"><\/path><\/svg>", "plane": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"248\" viewBox=\"0 0 170 124\"><path d=\"M18 74L4 44H28L44 66Z\" fill=\"#8c4a2a\"><\/path><path d=\"M18 66H118C146 66 154 80 150 92C146 106 126 108 104 108H58C36 108 20 92 18 66Z\" fill=\"#b5623a\"><\/path><path d=\"M26 84C60 92 110 94 152 86C148 104 128 108 104 108H58C42 108 32 98 26 84Z\" fill=\"#8c4a2a\"><\/path><path d=\"M60 40L56 14L74 28ZM100 40L106 14L88 27Z\" fill=\"#2f4192\"><\/path><ellipse cx=\"81\" cy=\"48\" rx=\"30\" ry=\"26\" fill=\"#5f74d6\"><\/ellipse><ellipse cx=\"73\" cy=\"46\" rx=\"6\" ry=\"8\" fill=\"#fff\"><\/ellipse><ellipse cx=\"94\" cy=\"46\" rx=\"6\" ry=\"8\" fill=\"#fff\"><\/ellipse><circle cx=\"75\" cy=\"47\" r=\"3.4\" fill=\"#1d1a33\"><\/circle><circle cx=\"96\" cy=\"47\" r=\"3.4\" fill=\"#1d1a33\"><\/circle><path d=\"M64 36L79 41M104 36L90 41\" stroke=\"#1d1a33\" stroke-width=\"3.5\" stroke-linecap=\"round\"><\/path><path d=\"M76 62Q85 56 94 62\" fill=\"none\" stroke=\"#1d1a33\" stroke-width=\"3\" stroke-linecap=\"round\"><\/path><path d=\"M52 82H112L98 96H40Z\" fill=\"#d98a5c\"><\/path><circle cx=\"154\" cy=\"84\" r=\"7\" fill=\"#1d1a33\"><\/circle><ellipse cx=\"158\" cy=\"84\" rx=\"5\" ry=\"30\" fill=\"#ffffff\" opacity=\".7\"><\/ellipse><circle cx=\"126\" cy=\"80\" r=\"3\" fill=\"#6b3319\"><\/circle><circle cx=\"136\" cy=\"80\" r=\"3\" fill=\"#6b3319\"><\/circle><\/svg>", "star": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"128\" height=\"128\" viewBox=\"0 0 64 64\"><path d=\"M32 5l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 25l20-2z\" fill=\"#ffd43b\" stroke=\"#c98a00\" stroke-width=\"2\"><\/path><\/svg>", "storm": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"280\" viewBox=\"0 0 150 140\"><path d=\"M78 80L60 116H78L66 138L108 100H86L100 80Z\" fill=\"#ffd43b\"/><path d=\"M26 92C-6 92-8 52 22 50C20 20 58 10 74 30C92 6 132 22 126 52C156 56 152 92 122 92Z\" fill=\"#4a3f73\"/><path d=\"M26 84C4 84 4 56 30 56C30 30 60 24 74 42C90 18 120 32 116 54\" fill=\"none\" stroke=\"#6a5c9c\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"56\" cy=\"62\" r=\"5\" fill=\"#fff\"/><circle cx=\"90\" cy=\"62\" r=\"5\" fill=\"#fff\"/><path d=\"M46 50l14 6M100 50l-14 6\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/svg>", "cloud": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"332\" height=\"208\" viewBox=\"0 0 166 104\"><path d=\"M34 100C2 100 0 62 30 58C28 28 66 18 84 38C104 14 142 30 136 58C166 62 164 100 134 100Z\" fill=\"#fff\"/><\/svg>", "bigben": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"168\" height=\"480\" viewBox=\"0 0 84 240\"><path d=\"M20 240V84H64V240Z\" fill=\"#e2c188\"/><path d=\"M52 84H64V240H52Z\" fill=\"#c39f63\"/><path d=\"M14 90V44H70V90Z\" fill=\"#ecd09c\"/><path d=\"M58 44H70V90H58Z\" fill=\"#c39f63\"/><circle cx=\"42\" cy=\"67\" r=\"18\" fill=\"#2f4a5c\"/><circle cx=\"42\" cy=\"67\" r=\"15\" fill=\"#fffdf2\"/><path d=\"M42 56V67L50 72\" fill=\"none\" stroke=\"#1d1a33\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M12 46L24 24H60L72 46Z\" fill=\"#5c7a72\"/><path d=\"M28 24V16H56V24Z\" fill=\"#c9a227\"/><path d=\"M26 17L42 0L58 17Z\" fill=\"#5c7a72\"/><path d=\"M26 104h6v44h-6zM39 104h6v44h-6zM52 104h6v44h-6zM26 160h6v50h-6zM39 160h6v50h-6zM52 160h6v50h-6z\" fill=\"#8f6f3c\"/><path d=\"M16 92H68V98H16ZM18 152H66V156H18ZM10 232H74V240H10Z\" fill=\"#a8864c\"/><\/svg>", "castle": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"228\" height=\"164\" viewBox=\"-5 -16 118 80\"><path d=\"M8 62h92V32H8z\" fill=\"#f4ead6\"><\/path><path d=\"M0 62V22h18v40zM90 62V22h18v40zM40 32V12h28v20z\" fill=\"#fff7e6\"><\/path><path d=\"M-3 23L9 0l12 23zM87 23L99 0l12 23zM37 13L54-14l17 27z\" fill=\"#4c5f8f\"><\/path><path d=\"M47 62V48q7-9 14 0v14z\" fill=\"#8c6a4a\"><\/path><\/svg>", "i_turbo": "<svg aria-hidden=\"true\" width=\"52\" height=\"52\" viewBox=\"0 0 64 64\" style=\"flex: none\"><path d=\"M34 6C48 14 52 28 46 42H22C16 28 20 14 34 6Z\" fill=\"#f4f4fa\" stroke=\"#1d1a33\" stroke-width=\"2.5\"><\/path><path d=\"M22 42L12 50L18 30M46 42L56 50L50 30\" fill=\"#d3243c\"><\/path><circle cx=\"34\" cy=\"26\" r=\"6\" fill=\"#1fa3d1\"><\/circle><path d=\"M25 44Q34 74 43 44Z\" fill=\"#ff8a1f\"><\/path><path d=\"M30 44Q34 60 38 44Z\" fill=\"#ffd43b\"><\/path><\/svg>", "i_shield": "<svg aria-hidden=\"true\" width=\"48\" height=\"48\" viewBox=\"0 0 64 64\" style=\"flex: none\"><path d=\"M32 6L54 14C54 36 46 50 32 58C18 50 10 36 10 14Z\" fill=\"#2f4bb8\"><\/path><path d=\"M32 6V58C18 50 10 36 10 14Z\" fill=\"#5f74d6\"><\/path><path d=\"M22 32l8 8 14-16\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path><\/svg>", "i_fuel": "<svg aria-hidden=\"true\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><path d=\"M12 56V12q0-4 4-4h20q4 0 4 4v44z\" fill=\"#2f7d1f\"><\/path><path d=\"M18 14h16v14H18z\" fill=\"#dff6d2\"><\/path><path d=\"M8 56h36\" stroke=\"#1d1a33\" stroke-width=\"5\" stroke-linecap=\"round\"><\/path><path d=\"M40 26h6q4 0 4 4v14q0 6 5 4V22l-8-8\" fill=\"none\" stroke=\"#1d1a33\" stroke-width=\"4\" stroke-linecap=\"round\"><\/path><\/svg>", "i_star": "<svg aria-hidden=\"true\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><path d=\"M32 5l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 25l20-2z\" fill=\"#ffd43b\" stroke=\"#c98a00\" stroke-width=\"2\"><\/path><\/svg>", "i_hint": "<svg aria-hidden=\"true\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><path d=\"M32 6a20 20 0 0 1 12 36c-2 2-3 4-3 6H23c0-2-1-4-3-6A20 20 0 0 1 32 6Z\" fill=\"#ffd43b\" stroke=\"#c98a00\" stroke-width=\"2.5\"/><path d=\"M25 53h14M27 59h10\" stroke=\"#1d1a33\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/svg>", "eiffel": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"660\" viewBox=\"0 0 170 330\"><path d=\"M8 330C44 262 66 180 78 70L92 70C104 180 126 262 162 330H132C124 296 108 276 85 276S46 296 38 330Z\" fill=\"#c98f3c\"/><path d=\"M62 250C74 200 80 140 83 78H87C90 140 96 200 108 250Z\" fill=\"#7d5520\" opacity=\".45\"/><path d=\"M79 72L83 14H87L91 72Z\" fill=\"#c98f3c\"/><path d=\"M85 0V16\" stroke=\"#c98f3c\" stroke-width=\"3\"/><rect x=\"74\" y=\"64\" width=\"22\" height=\"9\" rx=\"2\" fill=\"#a06a22\"/><rect x=\"55\" y=\"172\" width=\"60\" height=\"11\" rx=\"2\" fill=\"#a06a22\"/><rect x=\"34\" y=\"246\" width=\"102\" height=\"13\" rx=\"2\" fill=\"#a06a22\"/><g stroke=\"#f3cf86\" stroke-width=\"2.2\" fill=\"none\"><path d=\"M36 258L18 318M134 258L152 318M46 262L36 312M124 262L134 312M30 284L48 290M140 284L122 290M24 302L42 308M146 302L128 308\"/><path d=\"M62 184L52 244M108 184L118 244M64 186L78 214L58 240M106 186L92 214L112 240\"/><path d=\"M76 78L66 170M94 78L104 170M78 82L91 104L77 126L95 148L72 168M92 82L79 104L93 126L75 148L98 168\"/><\/g><\/svg>", "cathedral": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"420\" height=\"472\" viewBox=\"0 0 210 236\"><path d=\"M22 236V34H76V236ZM134 236V20H188V236Z\" fill=\"#efe3c6\"/><path d=\"M76 236V84H134V236Z\" fill=\"#efe3c6\"/><path d=\"M62 34H76V236H62ZM174 20H188V236H174ZM126 84H134V236H126Z\" fill=\"#c9b68c\"/><path d=\"M18 34L24 18L30 34ZM68 34L74 18L80 34ZM130 20L136 4L142 20ZM180 20L186 4L192 20Z\" fill=\"#c9b68c\"/><path d=\"M76 84L105 58L134 84Z\" fill=\"#c9b68c\"/><path d=\"M105 58V40\" stroke=\"#c9b68c\" stroke-width=\"4\"/><path d=\"M30 96V60q7-13 14 0v36z\" fill=\"#5a5348\"/><path d=\"M50 96V60q7-13 14 0v36z\" fill=\"#5a5348\"/><path d=\"M142 96V60q7-13 14 0v36z\" fill=\"#5a5348\"/><path d=\"M162 96V60q7-13 14 0v36z\" fill=\"#5a5348\"/><circle cx=\"105\" cy=\"118\" r=\"24\" fill=\"#c9b68c\"/><circle cx=\"105\" cy=\"118\" r=\"20\" fill=\"#3b4f9a\"/><path d=\"M105 118L105 99\" stroke=\"#f3d27a\" stroke-width=\"3\" transform=\"rotate(0 105 118)\"/><path d=\"M105 118L105 99\" stroke=\"#f3d27a\" stroke-width=\"3\" transform=\"rotate(45 105 118)\"/><path d=\"M105 118L105 99\" stroke=\"#f3d27a\" stroke-width=\"3\" transform=\"rotate(90 105 118)\"/><path d=\"M105 118L105 99\" stroke=\"#f3d27a\" stroke-width=\"3\" transform=\"rotate(135 105 118)\"/><path d=\"M105 118L105 99\" stroke=\"#f3d27a\" stroke-width=\"3\" transform=\"rotate(180 105 118)\"/><path d=\"M105 118L105 99\" stroke=\"#f3d27a\" stroke-width=\"3\" transform=\"rotate(225 105 118)\"/><path d=\"M105 118L105 99\" stroke=\"#f3d27a\" stroke-width=\"3\" transform=\"rotate(270 105 118)\"/><path d=\"M105 118L105 99\" stroke=\"#f3d27a\" stroke-width=\"3\" transform=\"rotate(315 105 118)\"/><circle cx=\"105\" cy=\"118\" r=\"6\" fill=\"#d3404f\"/><path d=\"M22 150H188V160H22Z\" fill=\"#c9b68c\"/><path d=\"M28 149v-9q4-7 8 0v9z\" fill=\"#5a5348\"/><path d=\"M41 149v-9q4-7 8 0v9z\" fill=\"#5a5348\"/><path d=\"M54 149v-9q4-7 8 0v9z\" fill=\"#5a5348\"/><path d=\"M67 149v-9q4-7 8 0v9z\" fill=\"#5a5348\"/><path d=\"M132 149v-9q4-7 8 0v9z\" fill=\"#5a5348\"/><path d=\"M145 149v-9q4-7 8 0v9z\" fill=\"#5a5348\"/><path d=\"M158 149v-9q4-7 8 0v9z\" fill=\"#5a5348\"/><path d=\"M171 149v-9q4-7 8 0v9z\" fill=\"#5a5348\"/><path d=\"M28 236V198Q49.0 154 70 198V236Z\" fill=\"#c9b68c\"/><path d=\"M35 236V204Q49.0 170 63 204V236Z\" fill=\"#5a5348\"/><path d=\"M49.0 184V236\" stroke=\"#c9b68c\" stroke-width=\"3\"/><path d=\"M80 236V188Q105.0 144 130 188V236Z\" fill=\"#c9b68c\"/><path d=\"M87 236V194Q105.0 160 123 194V236Z\" fill=\"#5a5348\"/><path d=\"M105.0 174V236\" stroke=\"#c9b68c\" stroke-width=\"3\"/><path d=\"M140 236V198Q161.0 154 182 198V236Z\" fill=\"#c9b68c\"/><path d=\"M147 236V204Q161.0 170 175 204V236Z\" fill=\"#5a5348\"/><path d=\"M161.0 184V236\" stroke=\"#c9b68c\" stroke-width=\"3\"/><\/svg>", "belfry": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"208\" height=\"416\" viewBox=\"0 0 104 208\"><path d=\"M34 208V70H70V208Z\" fill=\"#b4553a\"/><path d=\"M60 70H70V208H60Z\" fill=\"#8f3f2a\"/><path d=\"M0 208V150H104V208Z\" fill=\"#b4553a\"/><path d=\"M-2 150L14 128H90L106 150Z\" fill=\"#4c5f8f\"/><path d=\"M30 70H74V60H30Z\" fill=\"#f0e4c8\"/><path d=\"M36 60V40H68V60Z\" fill=\"#b4553a\"/><path d=\"M32 40L52 8L72 40Z\" fill=\"#4c5f8f\"/><path d=\"M52 10V0\" stroke=\"#c9a227\" stroke-width=\"3\"/><circle cx=\"52\" cy=\"88\" r=\"13\" fill=\"#f0e4c8\"/><path d=\"M52 80V88L58 91\" stroke=\"#1d1a33\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M8 198v-26q5-8 10 0v26z\" fill=\"#f0e4c8\"/><path d=\"M22 198v-26q5-8 10 0v26z\" fill=\"#f0e4c8\"/><path d=\"M72 198v-26q5-8 10 0v26z\" fill=\"#f0e4c8\"/><path d=\"M86 198v-26q5-8 10 0v26z\" fill=\"#f0e4c8\"/><path d=\"M44 208v-26q8-11 16 0v26z\" fill=\"#f0e4c8\"/><path d=\"M45 130v-18q3-5 6 0v18zM55 130v-18q3-5 6 0v18z\" fill=\"#f0e4c8\"/><\/svg>", "portal": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"460\" height=\"208\" viewBox=\"0 0 230 104\"><path d=\"M0 104Q24 22 116 18T230 104Z\" fill=\"#6cb85a\"/><path d=\"M40 104V46H190V104Z\" fill=\"#d9d4c8\"/><path d=\"M34 46H196V36H34Z\" fill=\"#b9b2a2\"/><path d=\"M52 104V78a26 24 0 0 1 52 0V104ZM126 104V78a26 24 0 0 1 52 0V104Z\" fill=\"#2b2733\"/><path d=\"M58 104V82q0-10 10-12h20q10 2 10 12v22z\" fill=\"#f4f4fa\"/><path d=\"M64 90V80q0-5 5-6h18q5 1 5 6v10z\" fill=\"#23415f\"/><path d=\"M58 98H98\" stroke=\"#ffd43b\" stroke-width=\"4\"/><circle cx=\"66\" cy=\"96\" r=\"2.6\" fill=\"#fff6c0\"/><circle cx=\"90\" cy=\"96\" r=\"2.6\" fill=\"#fff6c0\"/><\/svg>", "shark": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"316\" height=\"184\" viewBox=\"0 0 158 92\"><path d=\"M128 46L156 18Q150 44 154 74L128 56Z\" fill=\"#5b6f86\"/><path d=\"M70 28L96 0Q98 18 104 30Z\" fill=\"#5b6f86\"/><path d=\"M4 46C24 18 92 14 134 50C100 78 36 80 4 46Z\" fill=\"#7088a3\"/><path d=\"M8 50C40 62 90 62 126 54C96 78 38 78 8 50Z\" fill=\"#eef4f8\"/><path d=\"M62 62L52 90Q74 84 84 64Z\" fill=\"#5b6f86\"/><path d=\"M12 52Q28 64 46 54\" fill=\"none\" stroke=\"#1d1a33\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M18 55l4 7 4-5 4 7 4-6 4 5 3-7\" fill=\"#fff\"/><circle cx=\"36\" cy=\"40\" r=\"7\" fill=\"#fff\"/><circle cx=\"34\" cy=\"41\" r=\"3.6\" fill=\"#1d1a33\"/><path d=\"M58 40v12M66 40v12M74 41v11\" stroke=\"#5b6f86\" stroke-width=\"3\" stroke-linecap=\"round\"/><\/svg>", "ferry": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"128\" viewBox=\"0 0 170 64\"><path d=\"M0 34H170L154 64H18Z\" fill=\"#fff\"/><path d=\"M6 46H164L159 54H12Z\" fill=\"#d3404f\"/><path d=\"M28 34V18H140V34ZM46 18V6H118V18Z\" fill=\"#eef4f8\"/><path d=\"M92 6V-0H108V6Z\" fill=\"#d3404f\"/><g fill=\"#23415f\"><path d=\"M34 23h9v6h-9zM50 23h9v6h-9zM66 23h9v6h-9zM82 23h9v6h-9zM98 23h9v6h-9zM114 23h9v6h-9zM54 9h14v5H54zM74 9h14v5H74z\"/><\/g><\/svg>", "ring": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"104\" viewBox=\"0 0 150 52\"><path d=\"M75 2C116 2 148 12 148 26S116 50 75 50S2 40 2 26S34 2 75 2ZM75 16C44 16 34 20 34 25S50 34 75 34S116 30 116 25S106 16 75 16Z\" fill=\"#fff\" fill-rule=\"evenodd\"/><path d=\"M14 14L40 19L36 32L6 36Q0 26 14 14ZM136 14L110 19L114 32L144 36Q150 26 136 14ZM62 34H88V50H62Z\" fill=\"#d3203a\"/><\/svg>", "loco": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"38\" viewBox=\"0 0 62 19\"><path d=\"M0 2H36Q56 3 62 15V19H0Z\" fill=\"#f4f4fa\"/><path d=\"M0 13H61V17H0Z\" fill=\"#ffd43b\"/><path d=\"M42 5Q52 7 56 12H42Z\" fill=\"#23415f\"/><path d=\"M6 6h9v5H6zM20 6h9v5h-9z\" fill=\"#ffe28a\"/><\/svg>", "wagon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"38\" viewBox=\"0 0 62 19\"><path d=\"M0 2H60V19H0Z\" fill=\"#f4f4fa\"/><path d=\"M0 13H60V17H0Z\" fill=\"#ffd43b\"/><path d=\"M5 6h9v5H5zM19 6h9v5h-9zM33 6h9v5h-9zM47 6h9v5h-9z\" fill=\"#ffe28a\"/><\/svg>", "tree": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"172\" height=\"208\" viewBox=\"0 0 86 104\"><path d=\"M37 104V60H49V104Z\" fill=\"#7a5230\"/><circle cx=\"43\" cy=\"40\" r=\"32\" fill=\"#3f9447\"/><circle cx=\"24\" cy=\"54\" r=\"21\" fill=\"#3f9447\"/><circle cx=\"62\" cy=\"54\" r=\"21\" fill=\"#358040\"/><circle cx=\"36\" cy=\"30\" r=\"14\" fill=\"#5cb35a\"/><\/svg>", "poplar": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"260\" viewBox=\"0 0 44 130\"><path d=\"M18 130V96H26V130Z\" fill=\"#7a5230\"/><path d=\"M22 0C40 30 42 90 22 112C2 90 4 30 22 0Z\" fill=\"#4b8f3e\"/><path d=\"M22 0C30 30 30 90 22 112C40 92 40 30 22 0Z\" fill=\"#3b7533\"/><\/svg>", "sheep": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"116\" height=\"84\" viewBox=\"0 0 58 42\"><path d=\"M16 26V42M24 28V42M36 28V42M44 26V42\" stroke=\"#2b2733\" stroke-width=\"4\"/><path d=\"M10 24q-6-10 6-14q6-10 16-5q12-4 15 6q9 6 2 14q-6 9-18 6q-14 4-21-7z\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"16\" rx=\"7\" ry=\"9\" fill=\"#2b2733\"/><circle cx=\"52\" cy=\"14\" r=\"1.8\" fill=\"#fff\"/><\/svg>", "cow": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"148\" height=\"108\" viewBox=\"0 0 74 54\"><path d=\"M16 34V54M24 34V54M46 34V54M54 34V54\" stroke=\"#4a3a30\" stroke-width=\"5\"/><path d=\"M8 14H56Q62 14 62 22V36H14Q8 36 8 28Z\" fill=\"#fff\"/><path d=\"M16 14h14q2 14-8 13T16 14zM40 22q12-4 12 6t-12 8z\" fill=\"#7a4a30\"/><path d=\"M58 8H70Q74 16 70 26H60Q56 18 58 8Z\" fill=\"#7a4a30\"/><path d=\"M61 20H72V26H61Z\" fill=\"#f0b9a6\"/><circle cx=\"66\" cy=\"14\" r=\"1.8\" fill=\"#fff\"/><path d=\"M8 16Q2 24 5 36\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><\/svg>", "cottage": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"208\" height=\"168\" viewBox=\"0 0 104 84\"><path d=\"M10 84V42H78V84Z\" fill=\"#f3e3c4\"/><path d=\"M4 44L20 16H68L84 44Z\" fill=\"#a4493a\"/><path d=\"M78 84V36H102V84Z\" fill=\"#c9684a\"/><path d=\"M76 38L90 4L104 38Z\" fill=\"#f4f4f0\"/><path d=\"M36 84V60H50V84Z\" fill=\"#6b4226\"/><path d=\"M18 54h12v12H18zM58 54h12v12H58z\" fill=\"#7fb7cf\"/><\/svg>", "church": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"192\" height=\"264\" viewBox=\"0 0 96 132\"><path d=\"M34 132V84H96V132Z\" fill=\"#e6d6b4\"/><path d=\"M30 86L42 62H90L98 86Z\" fill=\"#6a6f86\"/><path d=\"M4 132V54H36V132Z\" fill=\"#efe3c6\"/><path d=\"M0 56L20 4L40 56Z\" fill=\"#565c78\"/><path d=\"M14 76q6-9 12 0v14H14zM50 98q5-8 10 0v14H50zM72 98q5-8 10 0v14H72z\" fill=\"#4c5f8f\"/><path d=\"M13 132V112q7-9 14 0v20z\" fill=\"#6b4226\"/><\/svg>", "turbine": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"440\" viewBox=\"0 0 120 220\"><path d=\"M56 220L58 66H62L64 220Z\" fill=\"#f4f7fa\"/><circle cx=\"60\" cy=\"66\" r=\"6\" fill=\"#d5dde6\"/><\/svg>", "vine": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"116\" viewBox=\"0 0 150 58\"><path d=\"M4 58V8M75 58V8M146 58V8\" stroke=\"#8a6a44\" stroke-width=\"5\"/><path d=\"M4 20H146\" stroke=\"#8a6a44\" stroke-width=\"2\"/><circle cx=\"10\" cy=\"20\" r=\"13\" fill=\"#5cab4c\"/><circle cx=\"28\" cy=\"25\" r=\"13\" fill=\"#3f9447\"/><circle cx=\"46\" cy=\"20\" r=\"13\" fill=\"#5cab4c\"/><circle cx=\"64\" cy=\"25\" r=\"13\" fill=\"#3f9447\"/><circle cx=\"82\" cy=\"20\" r=\"13\" fill=\"#5cab4c\"/><circle cx=\"100\" cy=\"25\" r=\"13\" fill=\"#3f9447\"/><circle cx=\"118\" cy=\"20\" r=\"13\" fill=\"#5cab4c\"/><circle cx=\"136\" cy=\"25\" r=\"13\" fill=\"#3f9447\"/><path d=\"M28 36V58\" stroke=\"#6b4a2c\" stroke-width=\"4\"/><circle cx=\"27\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"32\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"38\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"43\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"30\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"35\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"40\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"32\" cy=\"42\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"38\" cy=\"42\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"35\" cy=\"46\" r=\"3\" fill=\"#6b2f8f\"/><path d=\"M64 36V58\" stroke=\"#6b4a2c\" stroke-width=\"4\"/><circle cx=\"63\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"68\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"74\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"79\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"66\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"71\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"76\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"68\" cy=\"42\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"74\" cy=\"42\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"71\" cy=\"46\" r=\"3\" fill=\"#6b2f8f\"/><path d=\"M100 36V58\" stroke=\"#6b4a2c\" stroke-width=\"4\"/><circle cx=\"99\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"104\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"110\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"115\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"102\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"107\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"112\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"104\" cy=\"42\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"110\" cy=\"42\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"107\" cy=\"46\" r=\"3\" fill=\"#6b2f8f\"/><path d=\"M132 36V58\" stroke=\"#6b4a2c\" stroke-width=\"4\"/><circle cx=\"131\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"136\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"142\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"147\" cy=\"32\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"134\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"139\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"144\" cy=\"37\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"136\" cy=\"42\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"142\" cy=\"42\" r=\"3\" fill=\"#6b2f8f\"/><circle cx=\"139\" cy=\"46\" r=\"3\" fill=\"#6b2f8f\"/><\/svg>", "gate": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"248\" viewBox=\"0 0 200 124\"><path d=\"M0 124V44H200V124Z\" fill=\"#efe6d2\"/><path d=\"M0 44H200V36H0Z\" fill=\"#cdbf9f\"/><path d=\"M62 36V14H138V36Z\" fill=\"#efe6d2\"/><path d=\"M56 14Q100 -10 144 14Z\" fill=\"#cdbf9f\"/><rect x=\"74\" y=\"19\" width=\"52\" height=\"11\" fill=\"#cdbf9f\"/><path d=\"M48 124V76a13 14 0 0 1 26 0V124Z\" fill=\"#55618c\"/><path d=\"M87 124V76a13 14 0 0 1 26 0V124Z\" fill=\"#55618c\"/><path d=\"M126 124V76a13 14 0 0 1 26 0V124Z\" fill=\"#55618c\"/><path d=\"M10 124V86H32V124Z\" fill=\"#55618c\"/><circle cx=\"21\" cy=\"66\" r=\"6\" fill=\"#cdbf9f\"/><path d=\"M168 124V86H190V124Z\" fill=\"#55618c\"/><circle cx=\"179\" cy=\"66\" r=\"6\" fill=\"#cdbf9f\"/><path d=\"M38 124V46h6V124Z\" fill=\"#cdbf9f\"/><path d=\"M78 124V46h6V124Z\" fill=\"#cdbf9f\"/><path d=\"M117 124V46h6V124Z\" fill=\"#cdbf9f\"/><path d=\"M156 124V46h6V124Z\" fill=\"#cdbf9f\"/><path d=\"M2 36v-8q4-9 8 0v8z\" fill=\"#cdbf9f\"/><path d=\"M190 36v-8q4-9 8 0v8z\" fill=\"#cdbf9f\"/><path d=\"M36 36v-8q4-9 8 0v8z\" fill=\"#cdbf9f\"/><path d=\"M156 36v-8q4-9 8 0v8z\" fill=\"#cdbf9f\"/><\/svg>", "bourse": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"240\" viewBox=\"0 0 240 120\"><path d=\"M0 120V46H240V120Z\" fill=\"#f1dfb4\"/><path d=\"M-2 46L10 22H230L242 46Z\" fill=\"#5d6a86\"/><path d=\"M84 120V34H156V120Z\" fill=\"#f7e8c4\"/><path d=\"M78 36L120 10L162 36Z\" fill=\"#cfb67f\"/><circle cx=\"120\" cy=\"27\" r=\"6\" fill=\"#fffdf2\"/><path d=\"M0 84H240V89H0Z\" fill=\"#cfb67f\"/><path d=\"M8 78V56h10V78Z\" fill=\"#4d5f80\"/><path d=\"M8 120V100a5 6 0 0 1 10 0V120Z\" fill=\"#4d5f80\"/><path d=\"M8 40v-9q5-6 10 0v9z\" fill=\"#f1dfb4\"/><path d=\"M27 78V56h10V78Z\" fill=\"#4d5f80\"/><path d=\"M27 120V100a5 6 0 0 1 10 0V120Z\" fill=\"#4d5f80\"/><path d=\"M27 40v-9q5-6 10 0v9z\" fill=\"#f1dfb4\"/><path d=\"M46 78V56h10V78Z\" fill=\"#4d5f80\"/><path d=\"M46 120V100a5 6 0 0 1 10 0V120Z\" fill=\"#4d5f80\"/><path d=\"M46 40v-9q5-6 10 0v9z\" fill=\"#f1dfb4\"/><path d=\"M65 78V56h10V78Z\" fill=\"#4d5f80\"/><path d=\"M65 120V100a5 6 0 0 1 10 0V120Z\" fill=\"#4d5f80\"/><path d=\"M65 40v-9q5-6 10 0v9z\" fill=\"#f1dfb4\"/><path d=\"M160 78V56h10V78Z\" fill=\"#4d5f80\"/><path d=\"M160 120V100a5 6 0 0 1 10 0V120Z\" fill=\"#4d5f80\"/><path d=\"M160 40v-9q5-6 10 0v9z\" fill=\"#f1dfb4\"/><path d=\"M179 78V56h10V78Z\" fill=\"#4d5f80\"/><path d=\"M179 120V100a5 6 0 0 1 10 0V120Z\" fill=\"#4d5f80\"/><path d=\"M179 40v-9q5-6 10 0v9z\" fill=\"#f1dfb4\"/><path d=\"M198 78V56h10V78Z\" fill=\"#4d5f80\"/><path d=\"M198 120V100a5 6 0 0 1 10 0V120Z\" fill=\"#4d5f80\"/><path d=\"M198 40v-9q5-6 10 0v9z\" fill=\"#f1dfb4\"/><path d=\"M217 78V56h10V78Z\" fill=\"#4d5f80\"/><path d=\"M217 120V100a5 6 0 0 1 10 0V120Z\" fill=\"#4d5f80\"/><path d=\"M217 40v-9q5-6 10 0v9z\" fill=\"#f1dfb4\"/><path d=\"M93 78V46h12V78Z\" fill=\"#4d5f80\"/><path d=\"M93 120V100a6 7 0 0 1 12 0V120Z\" fill=\"#4d5f80\"/><path d=\"M114 78V46h12V78Z\" fill=\"#4d5f80\"/><path d=\"M114 120V100a6 7 0 0 1 12 0V120Z\" fill=\"#4d5f80\"/><path d=\"M135 78V46h12V78Z\" fill=\"#4d5f80\"/><path d=\"M135 120V100a6 7 0 0 1 12 0V120Z\" fill=\"#4d5f80\"/><\/svg>", "barrels": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"300\" viewBox=\"0 0 150 150\"><g transform=\"translate(8 74)\"><path d=\"M8 0H54Q68 38.0 54 76H8Q-6 38.0 8 0Z\" fill=\"#b57a3f\"/><path d=\"M22.32 0Q18.599999999999998 38.0 22.32 76M39.68 0Q43.4 38.0 39.68 76\" stroke=\"#8a5628\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M4 13.68H58V22.04H3ZM3 53.959999999999994H59V62.31999999999999H4Z\" fill=\"#4a4a58\"/><\/g><g transform=\"translate(80 74)\"><path d=\"M8 0H54Q68 38.0 54 76H8Q-6 38.0 8 0Z\" fill=\"#b57a3f\"/><path d=\"M22.32 0Q18.599999999999998 38.0 22.32 76M39.68 0Q43.4 38.0 39.68 76\" stroke=\"#8a5628\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M4 13.68H58V22.04H3ZM3 53.959999999999994H59V62.31999999999999H4Z\" fill=\"#4a4a58\"/><\/g><g transform=\"translate(44 0)\"><path d=\"M8 0H54Q68 38.0 54 76H8Q-6 38.0 8 0Z\" fill=\"#b57a3f\"/><path d=\"M22.32 0Q18.599999999999998 38.0 22.32 76M39.68 0Q43.4 38.0 39.68 76\" stroke=\"#8a5628\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M4 13.68H58V22.04H3ZM3 53.959999999999994H59V62.31999999999999H4Z\" fill=\"#4a4a58\"/><\/g><\/svg>", "jar": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"300\" viewBox=\"0 0 170 150\"><path d=\"M40 14H84V26H40Z\" fill=\"#a9562f\"/><path d=\"M46 26H78C116 50 108 116 74 146H50C16 116 8 50 46 26Z\" fill=\"#c96f3f\"/><path d=\"M78 26C116 50 108 116 74 146H64C92 110 96 60 66 26Z\" fill=\"#a9562f\"/><path d=\"M22 74Q62 88 102 74\" stroke=\"#f3cf9a\" stroke-width=\"5\" fill=\"none\" stroke-dasharray=\"9 6\"/><path d=\"M138 34Q144 50 138 66\" stroke=\"#6b4a2c\" stroke-width=\"5\" fill=\"none\"/><path d=\"M138 44q-26-22-28 4q12 14 28-4zM142 44q22-18 26 4q-12 12-26-4z\" fill=\"#4ba04a\"/><circle cx=\"115\" cy=\"74\" r=\"9\" fill=\"#6b2f8f\"/><circle cx=\"130\" cy=\"74\" r=\"9\" fill=\"#6b2f8f\"/><circle cx=\"146\" cy=\"74\" r=\"9\" fill=\"#6b2f8f\"/><circle cx=\"161\" cy=\"74\" r=\"9\" fill=\"#6b2f8f\"/><circle cx=\"123\" cy=\"88\" r=\"9\" fill=\"#6b2f8f\"/><circle cx=\"138\" cy=\"88\" r=\"9\" fill=\"#6b2f8f\"/><circle cx=\"153\" cy=\"88\" r=\"9\" fill=\"#6b2f8f\"/><circle cx=\"130\" cy=\"103\" r=\"9\" fill=\"#6b2f8f\"/><circle cx=\"146\" cy=\"103\" r=\"9\" fill=\"#6b2f8f\"/><circle cx=\"138\" cy=\"117\" r=\"9\" fill=\"#6b2f8f\"/><\/svg>", "cog": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"360\" height=\"300\" viewBox=\"0 0 180 150\"><path d=\"M86 8H93V104H86Z\" fill=\"#7a5230\"/><path d=\"M42 20Q90 34 138 20Q148 56 138 86Q90 74 42 86Q54 54 42 20Z\" fill=\"#fff6df\"/><path d=\"M47 44Q90 56 141 44V60Q90 70 48 60Z\" fill=\"#d3404f\"/><path d=\"M8 96H172L150 134H34Z\" fill=\"#a5673a\"/><path d=\"M0 84H30V98H4ZM150 80H180L174 98H150Z\" fill=\"#8a5228\"/><path d=\"M14 108H166\" stroke=\"#7a4522\" stroke-width=\"3\"/><path d=\"M52 96V82H70V96ZM108 96V82H126V96Z\" fill=\"#c98b4a\"/><path d=\"M0 134Q15 124 30 134T60 134T90 134T120 134T150 134T180 134V150H0Z\" fill=\"#268cbe\"/><\/svg>", "balloon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"220\" height=\"300\" viewBox=\"0 0 110 150\"><path d=\"M55 2C92 2 108 30 104 56C100 82 74 98 68 114H42C36 98 10 82 6 56C2 30 18 2 55 2Z\" fill=\"#d3404f\"/><path d=\"M55 2C76 14 78 82 62 114H48C32 82 34 14 55 2Z\" fill=\"#ffd43b\"/><path d=\"M8 62Q55 82 102 62L98 74Q55 92 12 74Z\" fill=\"#fff\"/><path d=\"M43 114L46 128M67 114L64 128\" stroke=\"#5b3a1e\" stroke-width=\"2.5\"/><path d=\"M42 127H68L65 148H45Z\" fill=\"#a5673a\"/><path d=\"M42 127H68V133H42Z\" fill=\"#7a4522\"/><\/svg>", "vulture": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"192\" viewBox=\"0 0 160 96\"><path d=\"M74 52C70 20 96 2 134 0L124 10L140 12L124 22L136 28L116 32L122 42L100 58Z\" fill=\"#6f5238\"/><path d=\"M132 52L160 44L154 56L160 68L128 62Z\" fill=\"#4d3826\"/><ellipse cx=\"92\" cy=\"58\" rx=\"46\" ry=\"17\" fill=\"#a07b52\"/><path d=\"M52 50Q34 38 24 46\" stroke=\"#f3e6d0\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"46\" r=\"12\" fill=\"#f3e6d0\"/><path d=\"M14 44Q-2 48 6 62Q12 54 18 54Z\" fill=\"#e0a63c\"/><path d=\"M42 40Q56 40 58 60Q46 66 40 56Z\" fill=\"#fff8ec\"/><path d=\"M18 38l12 4\" stroke=\"#1d1a33\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"45\" r=\"3\" fill=\"#1d1a33\"/><path d=\"M78 56C70 84 86 94 110 96L106 88L122 88L112 78L122 72L104 58Z\" fill=\"#8a6846\"/><\/svg>", "pine": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"140\" height=\"300\" viewBox=\"0 0 70 150\"><path d=\"M31 150L33 52H39L42 150Z\" fill=\"#9a6238\"/><path d=\"M35 0C62 6 74 30 66 44C58 58 14 60 5 46C-4 30 10 4 35 0Z\" fill=\"#2f7a4a\"/><path d=\"M12 62q14-12 24 0q-10 10-24 0zM36 72q12-12 26-2q-10 12-26 2z\" fill=\"#3b8f55\"/><\/svg>", "oak": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"180\" height=\"140\" viewBox=\"0 0 90 70\"><path d=\"M40 70L42 40H50L54 70Z\" fill=\"#6b4a2c\"/><ellipse cx=\"46\" cy=\"28\" rx=\"42\" ry=\"22\" fill=\"#5f7a3a\"/><ellipse cx=\"34\" cy=\"20\" rx=\"22\" ry=\"14\" fill=\"#7a9548\"/><\/svg>", "bull": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"184\" height=\"124\" viewBox=\"0 0 92 62\"><path d=\"M20 36V62M32 36V62M60 36V62M72 36V62\" stroke=\"#17131f\" stroke-width=\"7\"/><path d=\"M12 18Q40 6 66 10Q84 12 84 28L78 42H18Q8 32 12 18Z\" fill=\"#2b2430\"/><path d=\"M12 20Q2 30 6 46\" stroke=\"#2b2430\" stroke-width=\"4\" fill=\"none\"/><ellipse cx=\"82\" cy=\"24\" rx=\"10\" ry=\"12\" fill=\"#2b2430\"/><path d=\"M76 14Q74 2 84 2M86 14Q94 8 90 0\" stroke=\"#f3ead6\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"85\" cy=\"21\" r=\"2\" fill=\"#fff\"/><\/svg>", "peaks": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"260\" viewBox=\"0 0 200 130\"><path d=\"M0 130L48 40L80 90L120 12L200 130Z\" fill=\"#7d8cab\"/><path d=\"M120 12L200 130H128Z\" fill=\"#66769a\"/><path d=\"M48 40L64 65L52 60L44 68L32 70Z\" fill=\"#fff\"/><path d=\"M120 12L146 50L130 44L120 56L108 42L98 54Z\" fill=\"#fff\"/><\/svg>", "fort": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"220\" viewBox=\"0 0 120 110\"><path d=\"M0 110V48H8V40H18V48H28V40H38V48H82V40H92V48H102V40H112V48H120V110Z\" fill=\"#d9b27a\"/><path d=\"M42 110V14H50V4H58V14H64V4H72V14H80V110Z\" fill=\"#e8c792\"/><path d=\"M52 110V84a9 10 0 0 1 18 0V110Z\" fill=\"#5a4632\"/><path d=\"M57 32h8v16h-8zM16 64h6v14h-6zM98 64h6v14h-6z\" fill=\"#5a4632\"/><\/svg>", "cat2": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"460\" height=\"300\" viewBox=\"0 0 230 150\"><clipPath id=\"cp\"><path d=\"M126 60C84 30 40 34 4 20C16 42 4 54 0 74C24 74 30 90 26 108C60 100 92 100 122 92Z\"/><\/clipPath><g clip-path=\"url(#cp)\"><path d=\"M0 0H230V150H0Z\" fill=\"#e0263c\"/><path d=\"M40 0Q52 60 36 150H230V0Z\" fill=\"#ffffff\"/><path d=\"M80 0Q92 60 78 150H230V0Z\" fill=\"#2350c8\"/><path d=\"M0 74C40 66 86 78 126 82V120H0Z\" fill=\"#1d1a33\" opacity=\".16\"/><\/g><path d=\"M126 60C84 30 40 34 4 20C16 42 4 54 0 74C24 74 30 90 26 108C60 100 92 100 122 92\" fill=\"none\" stroke=\"#ffd43b\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M62 98C36 104 26 122 40 132\" fill=\"none\" stroke=\"#c95500\" stroke-width=\"11\" stroke-linecap=\"round\"><\/path><path d=\"M76 104L48 112M88 112L62 126\" stroke=\"#c95500\" stroke-width=\"15\" stroke-linecap=\"round\"><\/path><ellipse cx=\"112\" cy=\"90\" rx=\"50\" ry=\"27\" fill=\"#ff8a1f\"><\/ellipse><path d=\"M76 100Q112 124 146 102Q112 108 76 100Z\" fill=\"#ffe0b8\"><\/path><path d=\"M140 100L206 92\" stroke=\"#ff8a1f\" stroke-width=\"16\" stroke-linecap=\"round\"><\/path><circle cx=\"210\" cy=\"91\" r=\"11\" fill=\"#c95500\"><\/circle><path d=\"M134 46L130 12L156 32ZM172 36L188 8L192 42Z\" fill=\"#c95500\"><\/path><ellipse cx=\"162\" cy=\"62\" rx=\"39\" ry=\"33\" fill=\"#ff8a1f\"><\/ellipse><path d=\"M154 30l2 12M166 29l-1 12\" stroke=\"#c95500\" stroke-width=\"5\" stroke-linecap=\"round\"><\/path><path d=\"M124 56L198 58\" stroke=\"#5b3a1e\" stroke-width=\"8\"><\/path><circle cx=\"156\" cy=\"58\" r=\"16\" fill=\"#5b3a1e\"><\/circle><circle cx=\"186\" cy=\"58\" r=\"14\" fill=\"#5b3a1e\"><\/circle><circle cx=\"156\" cy=\"58\" r=\"11.5\" fill=\"#dff6fb\"><\/circle><circle cx=\"186\" cy=\"58\" r=\"10\" fill=\"#dff6fb\"><\/circle><circle cx=\"160\" cy=\"58\" r=\"6\" fill=\"#1d1a33\"><\/circle><circle cx=\"189\" cy=\"58\" r=\"5.5\" fill=\"#1d1a33\"><\/circle><path d=\"M170 74h9l-4 5z\" fill=\"#e8527a\"><\/path><path d=\"M164 82Q174 90 184 81\" fill=\"none\" stroke=\"#1d1a33\" stroke-width=\"3.4\" stroke-linecap=\"round\"><\/path><\/svg>"};
+var S={nk:'',dob:'',m:4,d:'11',r3:'',own:'',log:[],miss:{},hist:[],best:0,n:0,snd:1,stars:0,hints:1,turbos:1,shields:0,tank:0,km:0,far:0,trips:0,cape:0,lv:0,cards:['Londres']};
+var BLANK=()=>({...JSON.parse(START),pos:[0,0],fars:[0,0],done:[0,0],miss:{all:[]}}),START=JSON.stringify(S); // a player who has not started
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(S.best&&!S.far)S.far=Math.round(S.best*7/130); // older records were in metres
+// Each level keeps its own position, longest flight and number of arrivals.
+if(!S.pos){S.pos=[S.km||0,0];S.fars=[S.far||0,0];S.done=[S.trips||0,0];S.lv=S.trips?1:0}
+var save=()=>{if(!Cloud||!Cloud.parent)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(Cloud)Cloud.touch()};
+// The flight. It only knows its tank, its start and the turbos and shields; the questions live below.
+var Flight=(()=>{
+var cv=$('c'),x=cv.getContext('2d'),VH=760,W=0,k=1,GY=640,calm=matchMedia('(prefers-reduced-motion:reduce)');
+var IMG={};for(var n in ART){IMG[n]=new Image();IMG[n].src='data:image/svg+xml;utf8,'+encodeURIComponent(ART[n])}
+var K,SEA,PLACES,LAST,stops,L; // set by level()
+// What each cape does: speed, fuel burned per second, gliding. The second one is won in Paris.
+var CAPES=[{art:'cat',speed:1,burn:1,glide:1},{art:'cat2',speed:1.2,burn:.8,glide:1.2}],cape=()=>CAPES[S.cape]||CAPES[0];
+// Distances are in a straight line. at: where the monument stands on the route.
+var ONE=[
+ {n:'Londres',km:0,at:1.3,art:'bigben',w:96,h:274,t:'Londres',f:'Big Ben n’est pas le nom de la tour ! C’est celui de la grosse cloche qui sonne à l’intérieur. La tour, elle, s’appelle Elizabeth Tower.'},
+ {n:'Folkestone',km:102,at:103,art:'portal',w:230,h:104,t:'Folkestone',f:'Ici commence le tunnel sous la Manche, ouvert en 1994. Il mesure 50 km, dont 38 km sous la mer. Le train le traverse en 35 minutes.'},
+ {n:'la Manche',km:127,at:0,art:'shark',t:'Au milieu de la Manche',f:'Ces requins sauteurs sont inventés ! Les requins de la Manche sont surtout de petites espèces. Le géant qui passe parfois près des côtes françaises est le requin pèlerin : il peut mesurer 12 m, mais il se nourrit de plancton.',sea:1},
+ {n:'Calais',km:152,at:155,art:'belfry',w:104,h:208,t:'Calais',f:'Bienvenue en France ! À l’endroit le plus étroit, la mer ne fait qu’environ 34 km entre les deux pays. Par temps clair, on aperçoit les falaises anglaises.'},
+ {n:'Amiens',km:274,at:275.3,art:'cathedral',w:210,h:236,t:'Amiens',f:'Sa cathédrale gothique est la plus vaste de France. On a commencé à la construire en 1220. Notre-Dame de Paris y tiendrait deux fois !'},
+ {n:'Paris',km:389,at:390.1,art:'eiffel',w:170,h:330,t:'Paris',f:'La tour Eiffel mesure 330 m. Elle a été construite pour l’Exposition universelle de 1889, et elle devait être démontée ensuite !'}];
+var TWO=[{...ONE[5],km:0,at:2.6},
+ {n:'Chambord',km:151,at:152,art:'castle',w:236,h:170,t:'Chambord',f:'François Ier a lancé la construction de ce château en 1519. Il compte 426 pièces et 282 cheminées ! Son grand escalier est double : deux personnes peuvent monter et descendre sans jamais se croiser.',by:1},
+ {n:'Bordeaux',km:499,at:500.6,art:'bourse',w:300,h:150,t:'Bordeaux',f:[
+  {t:'Bordeaux : d’où vient le vin ?',art:'jar',f:'Le vin est une boisson pour adultes, faite avec du jus de raisin fermenté. Ses plus anciennes traces ont 8 000 ans et viennent de Géorgie, un pays du Caucase. À Bordeaux, on cultive la vigne depuis les Romains.'},
+  {t:'Une duchesse et des bateaux',art:'cog',sea:1,f:'En 1152, Aliénor d’Aquitaine épouse Henri, futur roi d’Angleterre. Pendant 300 ans, Bordeaux dépend de la couronne anglaise, et ses bateaux emportent le vin vers l’Angleterre.'},
+  {t:'Qui gagne sa vie avec le vin ?',art:'barrels',f:'Le vigneron cultive la vigne et fait le vin. Le négociant l’achète, puis le revend dans plus de 170 pays. Quand on vend à l’étranger, on exporte : c’est le cas d’environ 4 bouteilles de bordeaux sur 10.'},
+  {t:'Et aujourd’hui ?',art:'vine',f:'On boit moins de vin qu’avant. S’il y a trop de vin et pas assez d’acheteurs, il se vend mal. Alors des vignerons arrachent une partie de leurs vignes ou essaient d’autres cultures.'}]},
+ {n:'les Pyrénées',km:724,at:0,art:'peaks',t:'Les Pyrénées',f:'Ces montagnes séparent la France et l’Espagne sur environ 430 km. Leur plus haut sommet, le pic d’Aneto, mesure 3 404 m et se trouve en Espagne.',by:1},
+ {n:'Madrid',km:1053,at:1055,art:'gate',w:270,h:168,t:'Madrid',f:'¡Hola ! Madrid est la capitale la plus haute de l’Union européenne : environ 650 m d’altitude. Cette porte à cinq arches, la Puerta de Alcalá, date de 1778.'}];
+function size(){var d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;cv.width=w*d;cv.height=h*d;k=h*d/VH;W=cv.width/k}
+addEventListener('resize',size);size();
+var R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],G=null,held=new Set(),mode='start',tm=0,opt={fuel:20,from:0};
+var hash=i=>{var s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)},clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+
+// Sound: short tones, no files
+var ac=null;function wake(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+function tone(f,t,type,v,to){if(!S.snd||!ac)return;var o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(v||.12,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start();o.stop(n+t)}
+
+function fresh(){var p=opt.from*K;return{p0:p,px:p,y:330,vy:0,v:230,fuel:opt.fuel/cape().burn,max:opt.fuel/cape().burn,c:cape(),stars:0,turbo:0,shield:0,hurt:0,safe:0,tum:0,glide:5*cape().glide,phase:'fly',stop:0,next:p+620,obj:[],dust:[],shake:0,rot:0}}
+var km=()=>G?G.px/K:0,lift=()=>held.size>0,atSea=w=>w/K>SEA[0]&&w/K<SEA[1];
+function say(t){var e=$('fm');e.textContent=t;e.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>e.classList.remove('on'),1200)}
+var nextStop=d=>stops.find(p=>p.km>d+.05);
+
+// Places obstacles and stars just beyond the right edge. A way through is always left open.
+function spawn(g){
+ while(g.next<g.px+W+300){
+  var at=g.next,two=L==LEVELS[1],pr=L.pair(at/K),gap=L.gap(at/K),q=at/K,r=Math.random(),lo=110,hi=GY-60,y;
+  if(at>LAST*K-400){g.next=1e9;break}
+  if(atSea(at-60)&&atSea(at+160)&&r<.36){g.obj.push({t:'shark',x:at+120,y:GY+90,s:R(3.6,6)});arc(g,at-40,R(170,270),6,50);g.next+=R(380,470)}
+  else if(r<.46){y=pick([R(95,150),R(150,540),R(150,540),R(530,600)]);if(atSea(at))y=Math.min(y,430);g.obj.push({t:'storm',x:at,y:y});
+   var free=y>(lo+hi)/2?R(lo,y-150):R(y+150,hi);arc(g,at-70,free,5,0);
+   if(pr>.15&&Math.random()<pr){var y2=y>(lo+hi)/2?y-330:y+330;if(y2>lo-20&&y2<hi+20)g.obj.push({t:'storm',x:at+20,y:y2})}
+   g.next+=R(330,430)+gap}
+  else if(two&&r<.68&&q>60&&q<620){y=R(250,430);g.obj.push({t:'balloon',x:at+60,y:y,b:y,s:R(0,6)});arc(g,at+190,R(200,460),4,0);g.next+=R(400,470)}
+  else if(two&&r<.74&&q>630){y=R(190,GY-200);g.obj.push({t:'vulture',x:at+330,y:y,b:y,s:R(0,6)});g.next+=R(400,480)}
+  else if(r<.58&&at>2600){y=R(lo+70,hi-90);g.obj.push({t:'plane',x:at+260,y:y,b:y,s:R(0,6)});g.next+=R(400,500)}
+  else{arc(g,at,R(lo+90,hi-90),8,R(-1,1)>0?80:-80);g.next+=R(330,420)}
+ }}
+function arc(g,sx,y,n,h){for(var i=0;i<n;i++)g.obj.push({t:'star',x:sx+i*46,y:clamp(y-Math.sin(i/(n-1)*Math.PI)*h,95,GY-40),s:i})}
+function puff(g,n,c,sx,sy,sp){for(var i=0;i<n;i++)g.dust.push({x:sx,y:sy,a:R(-sp,sp),b:R(-sp,sp),l:1,c:c,r:R(3,8)})}
+
+function step(dt){
+ var g=G;tm+=dt;if(!g||mode!='play')return;
+ var wet=atSea(g.px),soil=wet?'#e9fbff':'#fff7d6',boost=g.turbo>0,want=(boost?560:235+Math.min(70,(g.px-g.p0)/260))*g.c.speed;
+ if(g.phase=='fly'){
+  g.fuel-=dt;if(g.fuel<=0){g.fuel=0;g.phase='glide';held.clear();say('Plus de carburant, tu planes !');tone(300,.6,'sine',.1,120)}
+ }else if(g.phase=='glide'){g.glide-=dt;want=190*g.c.speed}
+ g.v+=(want-g.v)*Math.min(1,dt*(boost?6:2));
+ var up=lift()&&g.tum<=0,acc=g.phase=='fly'?(up?-1150:880):g.glide>0?(up?-60:170/g.c.glide):520;
+ if(g.phase=='glide'&&g.vy>110/g.c.glide&&g.glide>0)acc=0;
+ g.vy=clamp(g.vy+acc*dt,-370,430);if(g.phase=='glide'&&g.glide>0)g.vy=Math.max(-60,g.vy);
+ g.y+=g.vy*dt;if(g.y<80){g.y=80;g.vy=Math.max(0,g.vy)}
+ if(g.y>GY-30){g.y=GY-30;if(g.phase=='fly'){if(g.vy>150){puff(g,wet?12:6,soil,g.px+130,GY-4,wet?150:90);tone(wet?300:130,.14,'triangle',.1,wet?120:0)}g.vy=-Math.abs(g.vy)*.35;g.v*=.985}else{if(g.phase!='land'&&wet)puff(g,20,soil,g.px+130,GY,200);g.vy=0;g.phase='land'}}
+ if(g.phase=='land'){g.v=Math.max(0,g.v-260*dt);g.stop+=dt;if(g.v>20&&Math.random()<dt*14)puff(g,1,soil,g.px+110,GY-6,60);if(g.stop>1.6)return finish()}
+ g.px+=g.v*dt;['turbo','shield','hurt','tum','safe'].forEach(q=>g[q]=Math.max(0,g[q]-dt));g.shake=Math.max(0,g.shake-dt*2.5);
+ g.rot+=((g.tum>0?Math.sin(g.tum*14)*.9:g.vy/900)-g.rot)*Math.min(1,dt*9);
+ if(g.phase!='land')spawn(g);
+ var cx=g.px+140,cy=g.y,safe=boost||g.shield>0||g.hurt>0||g.safe>0;
+ g.obj=g.obj.filter(o=>{
+  if(o.t=='plane'){o.x-=95*dt;o.s+=dt*1.6;o.y=o.b+Math.sin(o.s)*55}
+  if(o.t=='balloon'){o.s+=dt*.9;o.y=o.b+Math.sin(o.s)*120}
+  if(o.t=='vulture'){o.x-=130*dt;o.s+=dt*2;o.y=o.b+Math.sin(o.s)*105}
+  if(o.t=='shark'){o.x-=30*dt;o.s+=dt*2.1;var j=Math.sin(o.s);o.up=Math.cos(o.s);if(o.y>GY+20&&GY+90-j*250<=GY+20)puff(g,10,'#e9fbff',o.x,GY+10,170);o.y=GY+90-Math.max(0,j)*250}
+  if(o.x<g.px-170)return false;var dx=o.x-cx,dy=o.y-cy,d=Math.hypot(dx,dy);
+  if(o.t=='star'){var pull=boost?150:72;if(d<pull&&d>1){o.x-=dx/d*Math.min(d,620*dt);o.y-=dy/d*Math.min(d,620*dt)}
+   if(d<40){g.stars++;tone(620+g.stars%10*55,.13,'triangle',.1);puff(g,4,'#ffd43b',o.x,o.y,120);if(++S.stars>=100){S.stars-=100;S.hints++;save();say('100 étoiles : un indice !');tone(660,.3,'triangle',.13,1320)}return false}return true}
+  if(Math.hypot(dx/(o.t=='storm'?80:o.t=='shark'?66:o.t=='balloon'?64:74),dy/(o.t=='storm'?58:o.t=='shark'?62:o.t=='balloon'?78:50))<1&&!o.hit&&g.phase!='land'){
+   if(safe){if(g.shield>0&&!boost)g.shield=Math.min(g.shield,.5);if(boost||g.shield>0){o.hit=1;puff(g,12,'#fff',o.x,o.y,220);tone(240,.2,'square',.05,480);return false}return true}
+   o.hit=1;g.hurt=1.6;g.tum=.7;g.vy=o.t=='shark'?-260:170;g.v*=.45;g.shake=1;if(g.phase=='fly')g.fuel=Math.max(0,g.fuel-3);say({storm:'Orage',plane:'Gros Chat',shark:'Requin',balloon:'Montgolfière',vulture:'Vautour'}[o.t]+' ! − 3 s');tone(110,.4,'sawtooth',.1,50);puff(g,10,'#ffd43b',cx,cy,200)}
+  return true});
+ if(boost&&Math.random()<dt*50)puff(g,1,pick(['#ffd43b','#ff8a1f','#fff']),g.px+80,g.y+R(-14,14),30);
+ g.dust=g.dust.filter(p=>{p.x+=p.a*dt;p.y+=p.b*dt;p.l-=dt*1.7;return p.l>0});
+ // a new place stops the flight for its postcard; a known one only says its name
+ var hit=PLACES.find(p=>p.km>opt.from+.01&&p.km<=km()&&!g['at'+p.km]);
+ if(hit){g['at'+hit.km]=1;tone(520,.5,'triangle',.12,1040);if(hit.km==LAST)g.px=LAST*K;
+  if(!S.cards.includes(hit.n)){S.cards.push(hit.n);save();mode='card';held.clear();opt.card(hit)}else if(hit.km==LAST)return finish();else say(hit.t+' !')}
+ hud();
+}
+function resume(){if(mode!='card')return;if(km()>=LAST){mode='play';return finish()}mode='play';G.safe=2;G.vy=0;held.clear()}
+
+// ---------- scenery ----------
+var mixc=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t))+')',lerp=(stops,v)=>{for(var i=1;i<stops.length;i++)if(v<=stops[i][0]){var a=stops[i-1],b=stops[i];return mixc(a[1],b[1],clamp((v-a[0])/(b[0]-a[0]),0,1))}return mixc(stops[stops.length-1][1],stops[stops.length-1][1],0)};
+var TOP1=[[0,[31,163,209]],[190,[31,163,209]],[262,[96,120,196]],[300,[96,120,196]],[352,[24,30,84]]],LOW1=[[0,[190,236,243]],[190,[205,238,240]],[262,[255,206,150]],[300,[255,190,150]],[352,[92,92,170]]];
+var LAND1=[[0,[120,150,120]],[10,[108,190,92]],[98,[108,190,92]],[150,[232,212,150]],[158,[232,212,150]],[166,[126,196,96]],[190,[222,196,96]],[215,[126,190,92]],[262,[150,186,96]],[285,[214,186,92]],[330,[104,160,92]],[376,[84,128,96]],[389,[74,104,96]]];
+var dark=d=>L.dark(d),shade=(c,q)=>c.replace(/\d+/g,v=>Math.round(v*q));
+function img(n,cx,cy,w,h,r,f){if(!IMG[n].complete||!IMG[n].naturalWidth)return;x.save();x.translate(cx,cy);if(r)x.rotate(r);if(f)x.scale(-1,1);x.drawImage(IMG[n],-w/2,-h/2,w,h);x.restore()}
+var sx=w=>w-(G?G.px:0)+134,wx=s=>s+(G?G.px:0)-134; // world to screen and back
+var seaAt=d=>ease(SEA[0]-5,SEA[0]+2,d)*(1-ease(SEA[1]-2,SEA[1]+6,d));
+function hills(par,base,amp,len,q){var g=x.createLinearGradient(0,0,W,0);for(var i=0;i<=4;i++)g.addColorStop(i/4,shade(lerp(LAND,wx(W*i/4)/K),q*(1-.45*dark(wx(0)/K))));x.fillStyle=g;x.beginPath();x.moveTo(-10,VH);var off=(G?G.px:0)*par;
+ for(i=-10;i<=W+20;i+=14)x.lineTo(i,base+Math.sin((i+off)/len)*amp+Math.sin((i+off)/len*2.3)*amp*.35+130*seaAt(wx(i)/K));x.lineTo(W+20,VH);x.fill()}
+// the ground in front, which dives at the white cliffs and climbs back on the beach
+function floor(d,w){if(L!=LEVELS[0])return GY+40+Math.sin(w/120)*8;if(d<SEA[0])return GY+40+Math.sin(w/120)*8*(1-ease(94,100,d))-22*ease(96,102,d);if(d<SEA[1]-2)return 722;if(d<SEA[1]+3)return 722-42*ease(SEA[1]-2,SEA[1]+3,d);return GY+40+Math.sin(w/120)*8*ease(155,162,d)}
+function city(a,b,cols,lit){ // rows of houses, the same ones at every passage
+ for(var i=Math.max(Math.floor(a*K/58),Math.floor(wx(-80)/58)),e=Math.min(b*K/58,wx(W+20)/58);i<e;i++){var h=hash(i),q=sx(i*58),t=70+h*95,y=GY+20-t;x.fillStyle=shade('rgb('+cols[Math.floor(hash(i+500)*cols.length)]+')',1-.45*lit);x.fillRect(q,y,56,t+20);
+  x.fillStyle=shade('rgb(74,84,110)',1-.3*lit);if(cols.roof){x.beginPath();x.moveTo(q-2,y);x.lineTo(q+8,y-20);x.lineTo(q+48,y-20);x.lineTo(q+58,y);x.fill()}else if(h>.45){x.beginPath();x.moveTo(q-2,y);x.lineTo(q+28,y-22);x.lineTo(q+58,y);x.fill()}
+  for(var r=0;r<Math.floor(t/28);r++)for(var c=0;c<3;c++){x.fillStyle=lit>.4&&hash(i*31+r*7+c)>.4?'#ffe28a':'rgba(40,60,90,.55)';x.fillRect(q+8+c*16,y+10+r*27,9,14)}}}
+var LON=[[178,92,72],[206,150,110],[150,110,104],[222,200,170]],AMI=[[200,120,90],[232,216,190],[186,140,110],[240,230,210]],PAR=[[238,226,200],[228,214,184],[244,236,216]];PAR.roof=1;
+var BOR=[[241,223,180],[232,210,164],[246,232,196]],MAD=[[226,150,110],[240,214,170],[206,120,92],[244,228,196]];BOR.roof=1;
+var DECOR={vine:[['vine',150,58],['vine',150,58],['vine',150,58],['cottage',104,84]],pine:[['pine',70,150],['pine',62,132],['pine',76,162]],esp:[['oak',90,70],['bull',92,62],['oak',76,60],['fort',120,110],['oak',90,70]],kent:[['tree',86,104],['sheep',58,42],['tree',74,90],['cottage',104,84],['sheep',50,36],['tree',96,116]],nord:[['poplar',44,130],['turbine',120,220],['cow',74,54],['poplar',40,118],['church',96,132],['poplar',46,136]]};
+// gap: extra room between obstacles. A level 2 kilometre is shorter on screen, so that both trips take about as long.
+var LEVELS=[
+ {k:130,places:ONE,sea:[105,150],top:TOP1,low:LOW1,land:LAND1,sun:[190,270],dark:d=>ease(300,352,d),pair:d=>clamp(d/260,0,1)*.6,gap:d=>-80*clamp(d/260,0,1),
+  city:[[-9,9,LON],[268,283,AMI],[377,420,PAR]],decor:q=>q>11&&q<97?DECOR.kent:q>162&&q<266||q>285&&q<375?DECOR.nord:0},
+ {k:70,places:TWO,sea:[-1e6,-1e6+9],sun:[930,1040],dark:d=>.45*(1-ease(3,40,d)),pair:()=>.6,gap:()=>-55,
+  top:[[0,[52,62,132]],[25,[104,136,204]],[60,[31,163,209]],[930,[31,163,209]],[1010,[84,124,204]],[1053,[112,98,180]]],
+  low:[[0,[255,178,150]],[25,[255,214,170]],[60,[195,236,243]],[930,[205,238,240]],[1010,[255,214,150]],[1053,[255,184,130]]],
+  land:[[0,[104,140,110]],[22,[110,176,96]],[42,[226,200,100]],[108,[214,196,100]],[140,[112,188,92]],[440,[126,180,84]],[490,[146,180,92]],[560,[140,176,84]],[592,[204,192,128]],[660,[190,190,120]],[690,[110,168,92]],[765,[128,164,92]],[830,[224,182,106]],[1053,[214,164,98]]],
+  city:[[-20,18,PAR],[486,514,BOR],[1036,1100,MAD]],decor:q=>q>24&&q<136||q>172&&q<425?DECOR.nord:q>430&&q<482||q>519&&q<580?DECOR.vine:q>585&&q<676?DECOR.pine:q>800&&q<1030?DECOR.esp:0}];
+LEVELS.forEach(l=>{l.last=l.places[l.places.length-1].km;l.stops=l.places.filter(p=>!p.sea&&!p.by)});
+function level(i){L=LEVELS[i];K=L.k;SEA=L.sea;PLACES=L.places;LAST=L.last;stops=L.stops;TOP=L.top;LOW=L.low;LAND=L.land}
+var TOP,LOW,LAND;level(S.lv);
+function peaks(){for(var i=0;i<34;i++){var m=(688+i*2.2)*K,q=(m-(G?G.px:0))*.6+W*.4,h=(130+hash(i)*70)*Math.sin((i+1)/35*Math.PI)+50;if(q>-220&&q<W+220)img('peaks',q,GY-30-h/2+30,h*1.54,h,0,i%2)}}
+function draw(){
+ var g=G,px=g?g.px:0,d=wx(W*.4)/K,nt=dark(d);
+ x.setTransform(k,0,0,k,0,0);if(g&&g.shake>0&&!calm.matches)x.translate(R(-6,6)*g.shake,R(-6,6)*g.shake);
+ var s=x.createLinearGradient(0,0,0,VH);s.addColorStop(0,lerp(TOP,d));s.addColorStop(.85,lerp(LOW,d));x.fillStyle=s;x.fillRect(-10,-10,W+20,VH+20);
+ if(nt>0){x.fillStyle='rgba(255,255,255,'+.8*nt+')';for(var j=0;j<44;j++)x.fillRect((((j*137.5-px*.02)%W)+W)%W,(j*83)%430,2.4,2.4)}
+ x.fillStyle=nt>.5?'#f3f0ff':d>L.sun[0]+40?'#ffd9a0':'#fff2a8';x.beginPath();x.arc(W*.24,170+60*ease(L.sun[0],L.sun[1],d)*(1-nt),36,0,7);x.fill();
+ for(j=0;j<6;j++){var cx=((j*310-(g?px:tm*60)*(.12+j%3*.07))%(W+360)+W+360)%(W+360)-180;x.globalAlpha=.75-.35*nt;img('cloud',cx,130+j*83%400,110+j%3*40,(110+j%3*40)*.62)}x.globalAlpha=1;
+ hills(.25,GY-52,26,190,1.12);if(L==LEVELS[1])peaks();
+ L.city.forEach(c=>city(c[0],c[1],c[2],nt));hills(.6,GY+4,10,150,1);
+ for(var i=Math.floor(wx(-160)/170);i<wx(W+160)/170;i++){var w=i*170+hash(i)*70,q=w/K,set=L.decor(q);if(set&&hash(i+90)>.18){var o=set[Math.floor(hash(i+40)*set.length)];img(o[0],sx(w),GY+22-o[2]/2,o[1],o[2],0);if(o[0]=='turbine'){x.save();x.translate(sx(w),GY+22-o[2]+66);x.rotate(tm*1.4+i);x.fillStyle='#fff';for(var b=0;b<3;b++){x.rotate(2.0944);x.beginPath();x.moveTo(-3.5,0);x.lineTo(0,-62);x.lineTo(3.5,0);x.fill()}x.restore()}}}
+ PLACES.forEach(p=>{if(!p.w)return;var q=sx(p.at*K);if(q<-300||q>W+300)return;
+  if(p.art=='eiffel'){var gl=x.createRadialGradient(q,GY-120,10,q,GY-120,230);gl.addColorStop(0,'rgba(255,214,120,.55)');gl.addColorStop(1,'rgba(255,214,120,0)');x.fillStyle=gl;x.fillRect(q-230,GY-350,460,460)}
+  img(p.art,q,GY+24-p.h/2,p.w,p.h);
+  if(p.art=='eiffel')for(var j=0;j<16;j++)if(Math.sin(tm*7+j*2.4)>.55){x.fillStyle='#fff';var v=j/16,hw=Math.pow(1-v,2.1)*74+4;x.fillRect(q-hw+hash(j)*2*hw,GY+10-v*300,4,4)}});
+ // ground, cliffs and the Channel with its tunnel
+ x.beginPath();x.moveTo(-10,VH);for(i=-10;i<=W+20;i+=7){w=wx(i);x.lineTo(i,floor(w/K,w))}x.lineTo(W+20,VH);var gr=x.createLinearGradient(0,0,W,0);for(j=0;j<=4;j++){q=wx(W*j/4)/K;gr.addColorStop(j/4,q>SEA[0]&&q<SEA[1]-1?'#b99a63':shade(lerp(LAND,q),.86*(1-.45*dark(q))))}x.fillStyle=gr;x.fill();
+ var a=sx(SEA[0]*K),z=sx((SEA[1]+1.5)*K);
+ if(a>-40&&a<W+60){x.fillStyle='#fbfaf4';x.beginPath();x.moveTo(a-34,GY+26);x.lineTo(a,GY+20);x.lineTo(a+7,VH);x.lineTo(a-20,VH);x.fill();x.fillStyle='#ddd9cc';x.fillRect(a-14,GY+52,16,4);x.fillRect(a-18,GY+82,20,4)}
+ if(a<W&&z>0){var l=Math.max(-10,a),e=Math.min(W+10,z);x.beginPath();x.moveTo(l,VH);for(i=l;i<=e;i+=7)x.lineTo(i,GY+15+Math.sin((wx(i)+tm*50)/34)*5);x.lineTo(e,floor(wx(e)/K,wx(e)));x.lineTo(e,VH);var wa=x.createLinearGradient(0,GY,0,VH);wa.addColorStop(0,'rgba(38,140,190,.86)');wa.addColorStop(1,'rgba(14,70,120,.72)');x.fillStyle=wa;x.fill()}
+ var ta=sx(103.4*K),tb=sx((SEA[1]+2.6)*K);if(ta<W&&tb>0){l=Math.max(-20,ta);e=Math.min(W+20,tb);x.fillStyle='#6f665a';x.fillRect(l,724,e-l,30);x.fillStyle='#2b2733';x.fillRect(l,728,e-l,22);
+  x.fillStyle='#ffe28a';for(i=Math.floor(wx(l)/70);i<wx(e)/70;i++){q=sx(i*70);if(q>l&&q<e)x.fillRect(q,730,8,3)}
+  var tr=ta+((tm*330)%(tb-ta+500))-250;x.save();x.beginPath();x.rect(l,726,e-l,26);x.clip();for(i=0;i<5;i++)img(i==4?'loco':'wagon',tr-300+i*62,740,62,19);x.restore()}
+ if(L==LEVELS[0])[[116,0],[139,1]].forEach(f=>{q=sx(f[0]*K)-tm*14%60;if(q>-150&&q<W+150)img('ferry',q,GY-8+Math.sin(tm*1.6+f[1])*3,170,64,0,f[1])});
+ if(!g){img(cape().art,W/2,172+Math.sin(tm*1.8)*14,Math.min(250,W*.6),Math.min(250,W*.6)*.652,-.12);return}
+ g.obj.forEach(o=>{var q=o.x-px;if(q>W+160)return;if(o.t=='star')img('star',q,o.y+Math.sin(tm*4+o.s*.6)*3,38,38);else if(o.t=='storm')img('storm',q,o.y+22,170,158);else if(o.t=='plane')img('plane',q,o.y,150,109,0,1);else if(o.t=='balloon')img('balloon',q,o.y,118,161);else if(o.t=='vulture'){x.save();x.translate(q,o.y);x.scale(1,.88+.14*Math.sin(tm*5));img('vulture',0,0,160,96,-.1*Math.cos(o.s));x.restore()}
+  else{x.save();x.beginPath();x.rect(-10,-10,W+20,GY+24);x.clip();img('shark',q,o.y,158,92,o.up>0?.55*o.up:.55*o.up);x.restore();if(o.y>GY+60){x.fillStyle='#5b6f86';x.beginPath();x.moveTo(q-20,GY+16);x.lineTo(q+8,GY-14);x.lineTo(q+22,GY+16);x.fill()}}});
+ g.dust.forEach(p=>{x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x-px,p.y,p.r*p.l,0,7);x.fill()});x.globalAlpha=1;
+ if(g.v>380*g.c.speed){x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=4;for(j=0;j<9;j++){q=W-((tm*1400+j*173)%(W+200));x.beginPath();x.moveTo(q,90+j*61);x.lineTo(q+90,90+j*61);x.stroke()}}
+ var ring=g.phase=='land'&&atSea(px);
+ if(g.hurt>0&&Math.floor(g.hurt*12)%2&&!calm.matches)x.globalAlpha=.45;img(g.c.art,128,g.y+(ring?Math.sin(tm*3)*4:0),152,99,g.rot);x.globalAlpha=1;
+ if(ring)img('ring',124,GY+4+Math.sin(tm*3)*4,150,52);
+ if(g.shield>0){x.strokeStyle='#fff';x.lineWidth=5;x.fillStyle='rgba(95,116,214,.28)';x.beginPath();x.ellipse(134,g.y,92,66,0,0,7);x.fill();x.stroke()}
+}
+function hud(){var g=G,f=$('ff'),d=km(),p=nextStop(d);f.querySelector('i').style.width=100*g.fuel/g.max+'%';f.className=g.fuel<6?'low':'';$('fs').textContent=Math.ceil(g.fuel)+' s';
+ $('fd').firstChild.textContent=p?Math.ceil(p.km-d)+' km':stops[stops.length-1].n;$('fd').lastChild.textContent=p?'avant '+p.n:'';$('fst').lastChild.textContent=g.stars;
+ $('turbo').lastChild.textContent=S.turbos;$('shield').lastChild.textContent=S.shields;$('turbo').disabled=!S.turbos||g.turbo>0||g.phase!='fly';$('shield').disabled=!S.shields||g.shield>0||g.phase=='land'}
+function start(o){opt=o;wake();held.clear();G=fresh();mode='play';hud();if(S.n<3)say('Garde le doigt appuyé pour monter');else if(o.from>0)say('En route vers '+nextStop(o.from).n)}
+function finish(){var g=G;if(mode!='play')return;mode='end';held.clear();opt.end(Math.min(LAST,km()),g.stars,g.fuel*g.c.burn)}
+function rest(){mode='start';G=null}
+var use=t=>{var g=G;if(!g||mode!='play')return;if(t=='turbo'&&S.turbos&&g.turbo<=0&&g.phase=='fly'){S.turbos--;save();g.turbo=2.4;g.tum=0;say('Turbo !');tone(180,.7,'sawtooth',.07,900)}if(t=='shield'&&S.shields&&g.shield<=0&&g.phase!='land'){S.shields--;save();g.shield=7;tone(400,.3,'sine',.1,800)}hud()};
+['shield','turbo'].forEach(t=>{$(t).innerHTML=ART['i_'+t]+'<span></span>';$(t).addEventListener('pointerdown',e=>{e.preventDefault();use(t)});$(t).addEventListener('click',e=>{if(!e.detail)use(t)})});
+cv.addEventListener('pointerdown',e=>{if(mode=='play'){e.preventDefault();held.add(e.pointerId)}});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>held.delete(e.pointerId)));
+addEventListener('contextmenu',e=>{if(mode=='play')e.preventDefault()});addEventListener('blur',()=>held.clear());
+addEventListener('keydown',e=>{if(mode!='play')return;if(e.code=='Space'||e.code=='ArrowUp'){e.preventDefault();held.add('key')}if(!e.repeat&&e.code=='KeyT')use('turbo');if(!e.repeat&&e.code=='KeyB')use('shield')});
+addEventListener('keyup',e=>{if(e.code=='Space'||e.code=='ArrowUp')held.delete('key')});
+$('fq').onclick=finish;
+var snd=()=>{$('snd').textContent=S.snd?'♪':'✕♪';$('snd').setAttribute('aria-pressed',!!S.snd)};$('snd').onclick=()=>{S.snd=S.snd?0:1;save();snd()};snd();
+var last=0;function loop(t){var dt=Math.min(.033,(t-last)/1000||0);last=t;if(!document.hidden&&!/quiz|par/.test(document.body.className)){step(dt);draw()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+return{CAPES,LEVELS,level,cape,start,finish,resume,rest,tone,wake,held,step,draw,get G(){return G},get mode(){return mode}}})();
+
+var SHEETS={11:'O11 : écrire on ou ont',12:'O12 : écrire c ou ç',13:'O13 : pluriel des noms en -eau, -au, -al',14:'O14 : pluriel des noms en -eu, -ou',15:'O15 : féminin des noms',16:'O16 : pluriel des adjectifs',17:'O17 : féminin des adjectifs',0:'Ma liste de mots'};
+// S.d holds one or more sheets, such as "12,13"
+var sheets=()=>S.d.split(',').filter(k=>k in SHEETS);
+var words=()=>{var l=[...new Set(sheets().flatMap(k=>k=='0'?parse(S.own).flatMap(gaps):LISTS[k].split(', ')))];return l.length?l:LISTS[11].split(', ')};
+// words missed in any sheet; earlier versions kept one list per sheet
+if(!S.miss.all)S.miss={all:[...new Set(Object.values(S.miss).flat())]};
+
+var today=()=>{var n=new Date();return[n.getFullYear(),n.getMonth()+1,n.getDate()].join('-')};
+// Last 20 first tries per skill. With two choices, 50 % is pure luck, so the bar for "solid" is high.
+function skills(){
+ var by={};S.hist.forEach(h=>(by[h[1]]=by[h[1]]||[]).push(h));
+ return Object.keys(by).map(k=>{var a=by[k].slice(-20),n=a.length,ok=a.filter(h=>h[3]).length,p=Math.round(100*ok/n),t=a.filter(h=>h[3]).map(h=>h[5]).sort((x,y)=>x-y),last={},mix={};
+  by[k].forEach(h=>last[h[2]]=h[3]);a.forEach(h=>{if(h[4])mix[h[4]]=(mix[h[4]]||0)+1});var top=Object.keys(mix).sort((x,y)=>mix[y]-mix[x])[0];
+  return{k:k,n:n,p:p,t:t.length?t[t.length>>1]:0,todo:Object.keys(last).filter(x=>!last[x]),mix:mix[top]>1?`A choisi ${top}, ${mix[top]} fois`:'',s:n<8?3:p<70?0:p<88?1:2}}).sort((x,y)=>x.s-y.s||x.p-y.p)}
+var list=a=>a.map(x=>x.replace(/\.$/,'')).join(' ; ');
+var LEVEL=['À travailler','À consolider','Solide','Pas encore assez de réponses'];
+function suivi(){
+ var a=skills(),box=$('suivi');box.innerHTML='';$('copy').hidden=!a.length;if(!a.length){box.append(el('p','','Le suivi apparaîtra ici après la première série de cartes.'));return}
+ var f=a.find(x=>x.s<2&&!/autres pièges/.test(x.k))||a[0];box.append(el('p','next',f.s<2?`Prochaine étape : ${f.k}.`+(/^Calcul/.test(f.k)?' Garde cette leçon encore quelques jours.':f.todo.length?' Commence par : '+list(f.todo.slice(-3))+'.':''):f.s==2?'Tout est solide : passe à la leçon suivante.':'Encore une ou deux séries et le suivi sera fiable.'));
+ a.forEach(x=>{var d=el('div','sk s'+x.s),b=el('div','bar'),i=el('i');i.style.width=x.p+'%';b.append(i);d.append(el('b','',x.k),el('span','',`${LEVEL[x.s]}, ${x.p} % sur ${x.n}`+(x.t?`, ${String(x.t).replace('.',',')} s par carte`:'')),b);
+  if(x.mix)d.append(el('span','',x.mix+'.'));if(x.todo.length)d.append(el('span','','À revoir : '+list(x.todo.slice(-6))+'.'));box.append(d)})}
+
+var MOVED={cod:'G8',adv:'G13',cdn:'G6b',g23:'C2',inf:'C2b',err:'ACC'};
+// S.m and S.r3 hold one or more choices, such as "1,2" or "O,G8,G9"; O is the rule of the chosen dictation
+S.m=String(S.m);S.r3=(MOVED[S.r3]||S.r3||'O');
+var lessons=()=>{var a=S.m.split(',').map(Number).filter(n=>n>0&&n<16);return a.length?a:[4]},topics=()=>{var a=S.r3.split(',').filter(k=>k=='O'||PACKS[k]);return a.length?a:['O']};
+var GROUPS;
+{const num=k=>parseInt(k.slice(1))+(k.endsWith('b')?.5:0),of=c=>Object.keys(PACKS).filter(k=>k[0]==c&&k!='ACC').sort((a,b)=>num(a)-num(b)).map(k=>[k,PACKS[k].n]);
+GROUPS={d:[['',['11','12','13','14','15','16','17','0'].map(k=>[k,SHEETS[k]])]],m:[['',MENTAL.map((t,i)=>[String(i+1),'Mental '+(i+1)+' : '+t])]],r3:[['Orthographe',[['O','Règle de la dictée choisie'],['ACC',PACKS.ACC.n]]],['Grammaire',of('G')],['Conjugaison',of('C')]]}}
+var chosen=id=>id=='m'?lessons().map(String):id=='d'?sheets():topics();
+function picks(id){var on=chosen(id),box=$(id),all=GROUPS[id].flatMap(g=>g[1]);
+ box.firstElementChild.textContent=all.filter(x=>on.includes(x[0])).map(x=>x[1]).join(' + ');
+ box.lastElementChild.innerHTML=GROUPS[id].map(g=>(g[0]?`<h3>${g[0]}</h3>`:'')+g[1].map(x=>`<label><input type="checkbox" value="${x[0]}"${on.includes(x[0])?' checked':''}>${x[1]}</label>`).join('')).join('')}
+['m','d','r3'].forEach(id=>$(id).addEventListener('change',()=>{var a=[...$(id).querySelectorAll('input:checked')].map(x=>x.value);if(!a.length)return picks(id); // at least one stays chosen
+ S[id]=a.join(',');save();if(id=='d')ownBox();$(id).classList.remove('set');$(id).firstElementChild.textContent=GROUPS[id].flatMap(g=>g[1]).filter(x=>a.includes(x[0])).map(x=>x[1]).join(' + ')}));
+var rule=()=>{var tp=pick(topics());if(tp!='O')return PACKS[tp];var a=sheets().filter(k=>RULES[k]);return RULES[a.length?pick(a):11]};
+var ownBox=()=>{$('lw').hidden=!sheets().includes('0')};
+
+// pointerdown so that two players can press at once; click only serves the keyboard
+function press(b,f){b.addEventListener('pointerdown',e=>{e.preventDefault();f()});b.addEventListener('click',e=>{if(!e.detail)f()})}
+var el=(t,c,x)=>{var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+var btn=(x,f,c)=>{var b=el('button',c,x);press(b,f);return b};
+
+
+function card(w){
+ var g=G[w],rd=G.r,again=g.again.length&&g.n%3==2;g.n++;if(again){var y=g.again.shift();y.re=1;return y}
+ var two=(t,ok,bad,x)=>{var i=R(0,1);return Object.assign({t:t,s:i?[bad,ok]:[ok,bad],i:i},x)},z,c;
+ for(var k=0,ru;k<30;k++){
+  if(rd==0){var ls=pick(lessons()),q=calc(ls,w=='p');z=two(q.q,q.a,wrong(ls,q.a),{h:'M'+ls,k:'Calcul : '+MENTAL[ls-1],full:/…/.test(q.q)?q.q+' → '+q.a:q.q+' = '+q.a})}
+  else if(rd==1){var miss=w=='k'?g.pool.filter(c=>S.miss.all.includes(fill(c))):[];c=miss.length&&Math.random()<Math.min(.45,.1*miss.length)?pick(miss):pick(g.pool);var m=c.match(/\[(.*?)\|(.*?)\]/);z=two(c.replace(m[0],'…'),m[1],m[2],{k:'Mots : '+kind(c),full:fill(c),word:1})}
+  else{ru=rule();var nm=Object.values(PACKS).includes(ru)?ru.n:'Règle : '+(ru.n||ru.s.join(' / '));
+   if(ru.v){var vc=verbCard(ru.v[0],ru.v[1]);z=two(vc.t,vc.ok,vc.bad,{k:nm,full:vc.full})}
+   else if(ru.q){c=pick(ru.q.split('|'));var h=c.split('>'),ab=h[1].split('/');z=two(h[0],ab[0],ab[1],{k:nm,full:/…/.test(h[0])?h[0].replace('…',ab[0]):h[0]+' → '+ab[0]})}else
+   if(ru.tap){c=pick(ru.tap.split('|'));m=c.match(/\*(.+?)>(.+?)\*/);z=two(c.replace(m[0],'…').replace(/ ([.,])/g,'$1'),m[2],m[1],{k:nm,full:c.replace(m[0],m[2]).replace(/ ([.,])/g,'$1')})}
+   else{var i=R(0,1);c=pick(ru.c[i].split('|'));z={t:c.replace('_','…'),s:ru.s,i:i,k:nm,fx:1,full:/…|_/.test(c)?c.replace(/…|_/,ru.s[i].replace(/^on$/,c[0]=='…'?'On':'on')):c+' → '+ru.s[i]}}}
+  if(!z.h&&!z.word)z.h=Object.keys(PACKS).find(q=>PACKS[q]==ru)||'O'+Object.keys(RULES).find(q=>RULES[q]==ru);
+  if(z.t!=g.last&&z.s[0]!=z.s[1])break}
+ g.last=z.t;return z;
+}
+
+// One line of method per topic. A hint helps to find the answer; it never gives it.
+var ENDS={0:{e:'-e, -es, -e, -ons, -ez, -ent. Devant o, c devient ç et g devient ge.',i:'-is, -is, -it, -issons, -issez, -issent.',a:'Pense à « je suis, nous sommes » pour être, et à « j’ai, nous avons » pour avoir.',x:'Attention aux pièges : vous faites, vous dites, ils font, ils vont.'},1:{'*':'Prends le radical de « nous » au présent, puis -ais, -ais, -ait, -ions, -iez, -aient.'},2:{ei:'Garde l’infinitif entier, puis ajoute -ai, -as, -a, -ons, -ez, -ont.',a:'Être commence par ser-, avoir par aur-. Puis -ai, -as, -a, -ons, -ez, -ont.',x:'Le radical change (fer-, ir-, dir-, viendr-…). Puis -ai, -as, -a, -ons, -ez, -ont.'},3:{'*':'Auxiliaire au présent, puis participe passé. Avec « être », accorde avec le sujet.'},5:{'*':'Auxiliaire à l’imparfait, puis participe passé. Avec « être », accorde avec le sujet.'},4:{ei:'1er groupe : -ai, -as, -a, -âmes, -âtes, -èrent. 2e groupe : -is, -is, -it, -îmes, -îtes, -irent.',a:'Les terminaisons : -us, -us, -ut, -ûmes, -ûtes, -urent.',x:'Terminaisons en -is ou en -us. Pour venir : -ins, -ins, -int.'}};
+var HINT={M1:'Ajoute les unités, puis les dizaines, puis les centaines.',M2:'Commence par les unités. Si tu dépasses 9, garde 1 pour les dizaines.',M3:'Ajoute 10, 100 ou 1 000, puis enlève 1.',M4:'Enlève 10, 100 ou 1 000, puis rajoute 1.',M5:'Enlève les unités, puis les dizaines, puis les centaines.',M6:'Un zéro, un rang : chaque chiffre devient 10, 100 ou 1 000 fois plus grand.',M7:'Multiplie d’abord sans les zéros. Remets les zéros à la fin.',M8:'Double : 2 fois. Triple : 3 fois. Moitié : partage en 2. Tiers : partage en 3.',M9:'Cherche l’écart entre les deux premiers nombres.',M10:'Coupe le deuxième nombre : × 12, c’est × 10 plus × 2.',M11:'Va d’abord à la dizaine suivante, puis complète.',M12:'Récite la table du nombre.',M13:'Combien de fois le petit nombre va-t-il dans le grand ?',M14:'Trouve le multiple juste en dessous, puis regarde ce qui reste.',M15:'Un zéro, un rang : chaque chiffre devient 10, 100 ou 1 000 fois plus petit.',
+O11:'Essaie « avaient » : si la phrase marche, c’est « ont ». Sinon, essaie « il ».',O12:'Pour entendre [s] devant a, o ou u, il faut une cédille. Devant e et i, non.',O13:'-eau et -au prennent x, -al devient -aux. Sauf landau, bal, carnaval, chacal, festival, récital, régal.',O14:'-eu prend x, sauf pneu et bleu. -ou prend s, sauf bijou, caillou, chou, genou, hibou, joujou, pou.',O15:'On ajoute souvent e. -eur donne -euse ou -rice, -er donne -ère, -ien donne -ienne.',O16:'Regarde le nom. -eau et -al donnent x, les autres s. Après s ou x, rien ne change.',O17:'On ajoute souvent e. -eux donne -euse, -if donne -ive. Parfois la consonne double.',ACC:'Avec quel mot s’accorde-t-il ? Masculin ou féminin, un ou plusieurs ?',
+G1:'Une question, un ordre, une information ? Et y a-t-il « ne… pas » ?',G2:'Compte les verbes conjugués. Un seul : phrase simple.',G3:'Demande : qui est-ce qui fait l’action ?',G4:'Un complément du nom commence souvent par à, de, en ou sans.',G5:'La nature : ce que le mot est dans le dictionnaire. La fonction : son rôle dans la phrase.',G6:'Demande : quand ? où ? comment ? pourquoi ?',G6b:'Le complément du nom complète un nom. Le CC peut souvent se déplacer.',G7:'mon, ma, ses : possessif. ce, cette, ces : démonstratif. le, la, les : défini. un, une, des : indéfini.',G8:'Après le verbe, demande « quoi ? » : COD. « À qui ? », « de quoi ? » : COI.',G9:'Quelque chose : le, la, les. À quelqu’un : lui, leur. Un lieu : y, ou en si on en vient.',G10:'Les prépositions : à, dans, par, pour, en, vers, avec, de, sans, sous, sur, chez.',G11:'Remplace le verbe par « être ». Si le sens reste, c’est un attribut.',G12:'Quel lien ? Une cause, une conséquence, une opposition, un choix ?',G13:'L’adverbe ne change jamais. L’adjectif s’accorde avec le nom.',
+C1:'Mets « hier », « maintenant » ou « demain » devant.',C2:'Dis-le avec « nous ». Si tu entends -issons, c’est le 2e groupe.',C2b:'Mets la phrase à l’imparfait. Si le mot change, il est conjugué.'};
+function tipFor(z){if(z.word)return'';if(HINT[z.h])return HINT[z.h];var v=PACKS[z.h]&&PACKS[z.h].v,e=v&&ENDS[v[0]];return e?e['*']||e[v[1]]:'Lis la carte à voix haute, puis essaie les deux réponses.'}
+
+var N=15,BASE=6,PER=3,MAX=60,Q=null;
+var show=id=>{['menu','profil','quiz','hangar','land'].forEach(x=>$(x).hidden=x!=id);$('fh').hidden=id!='fly';document.body.className=id;scrollTo(0,0)};
+var secs=v=>Math.round(v/Flight.cape().burn)+' s'; // a better cape makes the same fuel last longer
+var ico=(n,h)=>ART['i_'+n]+h,plur=(n,a)=>n+' '+a+(n>1?'s':'');
+var bar=(p)=>`<div><i style="width:${Math.round(p)}%"></i></div>`;
+function menu(){
+ suivi();$('own').value=S.own;picks('m');picks('d');ownBox();picks('r3');
+ var a=age(S.dob);$('who').innerHTML='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#1d1a33"/><circle cx="15" cy="12" r="5" fill="#fff"/><path d="M5 26a10 9 0 0 1 20 0" fill="#fff"/></svg><span></span>';$('who').lastChild.textContent=S.nk||'Mon profil';if(a!==null)$('who').lastChild.append(el('small','',a+' ans'));$('who').setAttribute('aria-label',S.nk?'Profil de '+S.nk:'Créer mon profil');
+ var at=S.pos[S.lv],L=Flight.LEVELS[S.lv],ns=nextStop(at);$('rt').innerHTML=route(at);$('albumb').textContent=`Cartes postales : ${S.cards.length} sur ${allCards().length}`;$('intro').textContent=S.n?`Prochaine étape : ${ns.n}, dans ${Math.ceil(ns.km-at)} km.`:'Réponds à 15 cartes pour remplir le réservoir, puis emmène le chat de Londres à Paris.';
+ $('lv').innerHTML='';Flight.LEVELS.forEach((l,i)=>{var b=btn('',()=>{S.lv=i;save();home()}),open=!i||S.done[0];b.innerHTML=`<b>Niveau ${i+1}</b><span>${open?l.stops[0].n+' → '+l.stops[l.stops.length-1].n:'Atteins Paris pour l’ouvrir'}</span>`;b.disabled=!open;b.setAttribute('aria-pressed',S.lv==i);$('lv').append(b)});
+ $('cards').textContent=S.tank?'Encore 15 cartes':'Répondre aux 15 cartes';$('resume').hidden=!S.tank;$('resume').textContent=`Décoller, ${secs(S.tank)} de vol`;
+ $('bag').innerHTML=`<div class="gear" style="gap:8px;flex-wrap:wrap">${ico('hint',`<span>${S.hints}</span>`)}${ico('turbo',`<span style="margin:0">${S.turbos}</span>`)}${ico('shield',`<span style="margin:0">${S.shields}</span>`)}<span>${S.done[S.lv]?L.stops[L.stops.length-1].n+' atteint '+S.done[S.lv]+' fois':''}</span></div>`;
+ var l=S.log.filter(x=>x.c),d=new Set(l.map(x=>x.d)).size;$('log').textContent=l.length?`Séries de cartes : ${l.length}, sur ${plur(d,'jour')}. Vols : ${S.n}. Vol le plus long : ${Math.round(Math.max(...S.fars))} km.`:'Bonne réponse : 3 s de carburant. Trois de suite : un turbo. 4 sur 5 : un bouclier. 100 étoiles : un indice.';
+}
+$('own').addEventListener('input',()=>{S.own=$('own').value;save()});
+// Profile: first name and date of birth, kept on this device. The age group is worked out, never stored, so it stays right after a birthday.
+if(S.nk=='Enfant')S.nk='';
+var AGES=[[4,5],[6,7],[8,9],[10,11],[12,13],[14,15]],MONTHS='janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');
+function age(dob){if(!dob)return null;var p=dob.split('-').map(Number),t=new Date();return t.getFullYear()-p[0]-(t.getMonth()+1<p[1]||t.getMonth()+1==p[1]&&t.getDate()<p[2]?1:0)}
+var group=a=>AGES.find(g=>a>=g[0]&&a<=g[1]);
+(()=>{var y=new Date().getFullYear(),o=(v,t)=>`<option value="${v}">${t}</option>`;$('bd').innerHTML=o('','Jour')+Array.from({length:31},(_,i)=>o(i+1,i+1)).join('');$('bm').innerHTML=o('','Mois')+MONTHS.map((m,i)=>o(i+1,m)).join('');$('by').innerHTML=o('','Année')+Array.from({length:12},(_,i)=>o(y-4-i,y-4-i)).join('')})();
+// '' when nothing is chosen, null when the date is incomplete or does not exist
+function born(){var v=['by','bm','bd'].map(i=>+$(i).value);if(!v.some(Boolean))return'';var d=new Date(v[0],v[1]-1,v[2]);return v.every(Boolean)&&d.getMonth()==v[1]-1&&d<=new Date()?v.map((x,i)=>String(x).padStart(i?2:4,'0')).join('-'):null}
+function ageLine(){var a=age(born()),g=group(a);$('page').textContent=a===null?'':`${a} ans`+(g?`, groupe des ${g[0]}-${g[1]} ans`:'')}
+['bd','bm','by'].forEach(i=>$(i).addEventListener('change',ageLine));
+function profile(first){$('nk').value=S.nk;var p=S.dob?S.dob.split('-').map(Number):['','',''];$('by').value=p[0];$('bm').value=p[1];$('bd').value=p[2];ageLine();$('pno').textContent=first?'Plus tard':'Annuler';show('profil')}
+$('pform').onsubmit=e=>{e.preventDefault();var n=$('nk').value.trim(),d=born();if(!n){$('page').textContent='Écris ton prénom.';$('nk').focus();return}if(!d){$('page').textContent=d===null?'Cette date n’est pas complète ou n’existe pas.':'Choisis ta date de naissance.';$('bd').focus();return}S.nk=n;S.dob=d;save();home()};
+$('pno').onclick=()=>home();
+function home(){Flight.rest();Flight.level(S.lv);Q=G=null;menu();show('menu');if(Cloud)Cloud.sync()}
+
+function tray(){
+ $('qf').innerHTML=ico('fuel',`<span>Carburant</span>${bar(100*Q.fuel/(BASE+N*PER))}<span>${secs(Q.fuel)}</span>`);
+ $('wt').innerHTML=ico('turbo',`<span>Turbo : ${S.turbos}<small>encore ${3-Q.run%3} de suite</small></span>`);
+ var left=4-Q.five;$('ws').innerHTML=ico('shield',`<span>Bouclier : ${S.shields}<small>${Q.gotS?'gagné !':left>5-Q.n%5?'au prochain groupe':'encore '+left+' sur '+(5-Q.n%5)}</small></span>`);
+ $('prog').firstChild.style.width=100*Q.n/N+'%';$('count').textContent=Math.min(N,Q.n+1)+' / '+N;
+ $('hint').innerHTML=ico('hint',`<span>Indice : ${S.hints}</span>`);$('hint').disabled=!S.hints||G.k.lock||(G.k.item&&G.k.item.hinted)}
+function toast(n,t,box){var e=$('toast');e.innerHTML=ico(n,'<span>'+t+'</span>');e.classList.add('on');box.classList.add('got');Flight.tone(520,.35,'triangle',.12,1040);clearTimeout(toast.t);toast.t=setTimeout(()=>{e.classList.remove('on');box.classList.remove('got')},1500)}
+function begin(){Flight.wake();Q={n:0,fuel:Math.max(BASE,Math.min(MAX,S.tank)),run:0,five:0,right:0,bad:[],gotS:0,kinds:[[0,0],[0,0],[0,0]]};
+ G={r:0,on:1,k:{again:[],n:0,last:'',lock:0,pool:words()}};show('quiz');next()}
+function next(){
+ var g=G.k,s=$('k'),live=Q;G.r=Math.min(2,Math.floor(Q.n/5));if(Q.n%5==0){Q.five=0;Q.gotS=0}
+ var z=card('k');z.hinted=0;g.lock=0;s.innerHTML='';g.item=z;g.t0=Date.now();$('tip').textContent='';$('tip').className='';
+ var len=Math.max(...z.s.flatMap(x=>x.split(' ').map(y=>y.length)),...z.s.map(x=>x.length>9?8:x.length)),sw=el('div','sw'+(len>11?' xl xxl':len>7?' xl':len>4?' long':'')),box=el('div','card'+(z.t.length>26?' small':''),z.t.replace('…','__').replace(/« /g,'«\u00a0').replace(/ »/g,'\u00a0»')),x0=null,pid;
+ var L=btn(z.s[0],()=>go(0)),K=btn(z.s[1],()=>go(1)),hot=d=>{L.classList.toggle('hot',d<-25);K.classList.toggle('hot',d>25)};
+ var go=i=>{if(g.lock)return;var y=i==z.i;z.c=z.s[i];hot(0);box.className='card '+(y?'ok':'no')+(z.full.length>26?' small':'');box.textContent=z.full;box.style.transition='transform .2s';box.style.transform=y?`translateX(${i?60:-60}px)`:'';done(y)};
+ g.key=e=>{if(e.key=='ArrowLeft')go(0);if(e.key=='ArrowRight')go(1)};g.box=box;
+ box.addEventListener('pointerdown',e=>{if(g.lock)return;e.preventDefault();x0=e.clientX;pid=e.pointerId;try{box.setPointerCapture(pid)}catch(_){}});
+ box.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!=pid||g.lock)return;var d=e.clientX-x0;box.style.transform=`translateX(${d}px) rotate(${d/14}deg)`;hot(d)});
+ var up=e=>{if(x0===null||e.pointerId!=pid)return;var d=e.clientX-x0;x0=null;if(Math.abs(d)>45&&e.type=='pointerup')go(d>0?1:0);else if(!g.lock){box.style.transform='';hot(0)}};
+ box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);sw.append(L,box,K);s.append(sw);tray()}
+// A hint shows the method. For a dictation word, it shows the word for a moment.
+$('hint').onclick=()=>{var g=G&&G.k,z=g&&g.item;if(!z||g.lock||z.hinted||!S.hints)return;S.hints--;z.hinted=1;save();tray();var t=$('tip');t.className='on';
+ if(z.word){t.textContent='Regarde bien le mot…';g.box.textContent=z.full;setTimeout(()=>{if(G&&G.k.item==z&&!g.lock){g.box.textContent=z.t.replace('…','__');t.textContent='Et maintenant ?'}},1300)}else t.textContent=tipFor(z)};
+function done(good){
+ var g=G.k,it=g.item,me=Q;g.lock=1;Q.n++;Q.kinds[G.r][1]++;
+ if(it.word){var m=S.miss.all,i=m.indexOf(it.full);if(good&&!it.hinted&&i>=0)m.splice(i,1);if(!good&&i<0)m.push(it.full)}
+ // hinted cards and repeats stay out of the tracking, so the score shows what he knows alone
+ if(!it.re&&!it.hinted){S.hist.push([today(),it.k,it.full,good?1:0,it.fx&&!good?it.c+' au lieu de '+it.s[it.i]:'',Math.min(60,Math.round((Date.now()-g.t0)/100)/10)]);S.hist=S.hist.slice(-2000)}
+ if(good){Q.right++;Q.five++;Q.run++;Q.kinds[G.r][0]++;Q.fuel=Math.min(MAX,Q.fuel+PER);S.tank=Q.fuel;Flight.tone(560,.12,'triangle',.09,760);
+  if(Q.run%3==0){S.turbos=Math.min(9,S.turbos+1);toast('turbo','Turbo gagné !',$('wt'))}
+  if(Q.five==4&&!Q.gotS){Q.gotS=1;S.shields=Math.min(9,S.shields+1);var wait=Q.run%3==0?1600:0;setTimeout(()=>{if(Q==me)toast('shield','Bouclier gagné !',$('ws'))},wait)}}
+ else{Q.run=0;Q.bad.push(it);g.again.push(it);Flight.tone(170,.25,'sine',.09,110)}
+ save();tray();setTimeout(()=>{if(Q!=me||!G)return;Q.n<N?next():hangar()},good?650:2300)}
+function hangar(){S.log.push({d:today(),c:1,r:Q.right});S.log=S.log.slice(-300);save();if(Cloud)Cloud.sync();
+ $('ht').textContent=Q.right==N?'Sans faute !':'Prêt à voler';gearList(`${Q.right} bonnes réponses sur ${N}`);show('hangar')}
+function gearList(t){$('hg').innerHTML=(t?`<p style="font-weight:800;font-size:18px">${t}</p>`:'')+[['fuel','Carburant',secs(S.tank)+' de vol'],['turbo','Turbo',S.turbos],['shield','Bouclier',S.shields],['hint','Indice',S.hints]].map(x=>`<div class="gear">${ico(x[0],`<span>${x[1]}</span><span>${x[2]}</span>`)}</div>`).join('')}
+var nextStop=(d,l=S.lv)=>Flight.LEVELS[l].stops.find(p=>p.km>d+.05),allCards=()=>[...new Set(Flight.LEVELS.flatMap(l=>l.places.map(p=>p.n)))],pages=p=>Array.isArray(p.f)?p.f:[p];
+function pic(p){return `<div class="pic${p.sea?' sea':p.n=='Paris'?' night':''}">${ART[p.art]}</div>`}
+function route(k,l=S.lv){var V=Flight.LEVELS[l],X=v=>20+300*v/V.last,st=V.stops;return `<svg class="route" viewBox="0 0 340 ${l?78:92}" role="img" aria-label="Le chat est à ${Math.round(k)} km de ${st[0].n}, sur ${V.last}"><path d="M20 46H320" stroke="#e4e2ea" stroke-width="8" stroke-linecap="round"/><path d="M20 46H${X(k)}" stroke="#2f6fe0" stroke-width="8" stroke-linecap="round"/>`+st.map((p,i)=>`<circle cx="${X(p.km)}" cy="46" r="7" fill="${k>=p.km-.05?'#2f6fe0':'#fff'}" stroke="#1d1a33" stroke-width="3"/><text x="${i==0?8:i==st.length-1?332:X(p.km)}" y="${p.n=='Calais'?87:71}" text-anchor="${i==0?'start':i==st.length-1?'end':'middle'}" fill="#1d1a33">${p.n}</text>`).join('')+`<svg x="${X(k)-24}" y="6" width="50" height="33" viewBox="0 0 230 150">${own(ART[Flight.cape().art]).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></svg>`}
+// Bordeaux has several pages; the others have one.
+function postcard(p,i=0){var all=pages(p),g=all[i],more=i<all.length-1;$('pp').outerHTML=pic(g).replace('class="pic','id="pp" class="pic');$('pt').textContent=g.t;$('pf').textContent=g.f;$('pc').textContent=more?`Suite (${i+1} sur ${all.length})`:p.km==Flight.LEVELS[S.lv].last?'Fêter l’arrivée':'Continuer le vol';
+ $('pc').onclick=()=>{if(more)return postcard(p,i+1);$('post').hidden=true;Flight.resume()};$('post').hidden=false;$('post').scrollTop=0;setTimeout(()=>$('pc').focus({preventScroll:true}),50)}
+// Won on the first arrival in Paris, and on the next visit for a child who had already been there.
+var ids=0,own=a=>{var n='cp'+ ++ids;return a.replace('id="cp"',`id="${n}"`).replace('#cp',`#${n}`)}; // each drawing keeps its own cape outline
+function newCape(){if(!S.trips||S.cape)return;S.cape=1;save();
+ $('ca').innerHTML=own(ART.cat2);$('cs').innerHTML=[['Vitesse','+ 20 %',100],['Carburant brûlé','− 20 %',80],['Vol plané','+ 20 %',100]].map((c,i)=>`<div class="cst"><span>${c[0]}</span><b>${c[1]}</b><div class="cb"><i style="width:${i==1?80:83}%"></i>${i==1?'<s style="left:80%;width:20%"></s>':'<u style="left:83%;width:17%"></u>'}</div></div>`).join('');
+ $('cape').hidden=false;Flight.tone(520,.6,'triangle',.13,1560);setTimeout(()=>$('cx').focus({preventScroll:true}),50)}
+$('cx').onclick=()=>{$('cape').hidden=true;menu();$('rt2').innerHTML=route(Flight.LEVELS[0].last,0)};
+function album(){$('al').innerHTML=Flight.LEVELS.map((l,i)=>`<h2 style="color:#fff">Niveau ${i+1}</h2>`+l.places.filter(p=>!i||p.n!='Paris').map(p=>S.cards.includes(p.n)?pages(p).map(g=>`<div class="post">${pic(g)}<div class="tx"><h2>${g.t}</h2><p>${g.f}</p></div></div>`).join(''):`<div class="miss">${p.km} km de ${l.places[0].n} : carte à découvrir</div>`).join('')).join('')+'<button class="go" id="ax">Fermer</button>';$('ax').onclick=()=>{$('album').hidden=true;$('albumb').focus()};$('album').hidden=false;$('album').scrollTop=0}
+$('albumb').onclick=album;$('who').onclick=()=>profile();
+var kms=v=>Math.round(v)+' km';
+function takeoff(){var f=S.tank||BASE;S.tank=0;save();Flight.level(S.lv);show('fly');$('fst').innerHTML=ART.i_star+'<span>0</span>';Flight.start({fuel:f,from:S.pos[S.lv],card:postcard,end:landed})}
+function landed(at,st,left){
+ var l=S.lv,V=Flight.LEVELS[l],end=V.stops[V.stops.length-1].n,flown=at-S.pos[l],old=S.fars[l],done=at>=V.last-.01,p=nextStop(at);S.n++;S.fars[l]=Math.max(old,flown);S.pos[l]=done?0:at;
+ if(done){S.done[l]++;S.trips=S.done[0];S.tank=Math.floor(left);if(!l&&S.done[0]==1){S.lv=1}}save();
+ $('et').textContent=done?end+', tu y es !':at>V.sea[0]&&at<V.sea[1]?'Amerrissage':'Atterrissage';$('ed').textContent=done?V.last.toLocaleString('fr-FR')+' km':'+ '+kms(flown);
+ $('en').textContent=done?(l?'Tu as traversé la France et passé les Pyrénées. Le prochain vol repart de Paris.':'Tu as traversé la Manche et relié deux capitales. '+(S.lv?'Le niveau 2 est ouvert : prochain vol de Paris vers Madrid !':'Le prochain vol repart de Londres.'))+(S.tank?` Il te reste ${secs(S.tank)} de carburant.`:''):`Plus que ${Math.ceil(p.km-at)} km avant ${p.n}. Le prochain vol repart d’ici.`+(flown>old&&old?' C’est ton vol le plus long !':'');
+ $('rt2').innerHTML=route(at,l);
+ $('es').innerHTML=ico('star',`<span>Étoiles attrapées</span><span>${st}</span>`);$('eh').innerHTML=ico('hint',`<span>Prochain indice</span>${bar(S.stars)}<span>${S.stars} / 100</span>`);
+ var u=$('rep');u.innerHTML='';if(Q){u.append(el('li','',['calcul','mots','règle'].map((t,i)=>`${t} ${Q.kinds[i][0]} sur ${Q.kinds[i][1]}`).join(', ')+'.'));[...new Set(Q.bad.map(x=>x.full))].forEach(x=>u.append(el('li','','À revoir : '+x)));if(!Q.bad.length)u.append(el('li','','Aucune erreur.'))}u.parentNode.hidden=!Q;show('land');newCape();if(Cloud)Cloud.sync()}
+$('cards').onclick=$('again').onclick=begin;$('resume').onclick=()=>{Q=null;takeoff()};$('fly').onclick=takeoff;$('home').onclick=$('qq').onclick=home;
+addEventListener('keydown',e=>{if(G&&Q&&!$('quiz').hidden&&!G.k.lock&&G.k.key&&/^Arrow/.test(e.key)){e.preventDefault();G.k.key(e)}});
+// Reads a homework message. It only looks for things that the game has.
+function homework(t){
+ var o={},say=[],m,n;t=t.normalize('NFC');
+ // "O12 et O13", "mental 1 et 2", "GRAM 8, GRAM 9"; a number followed by "exercices", "pages" or a date is left alone
+ var NOT='(?![\\d/]|\\s*(?:exercices?|pages?|minutes?|min\\b|fois|questions?|mots|lignes?|h\\b|janvier|f[ée]vrier|mars|avril|mai\\b|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre))',
+  scan=(head,pre,fl)=>{var a=[];for(var q of t.matchAll(new RegExp(head+'(\\d{1,2})'+NOT+'((?:\\s*(?:,|et|&|\\+)\\s*(?:'+pre+')?\\d{1,2}'+NOT+')*)',fl)))a.push(+q[1],...(q[2].match(/\d+/g)||[]).map(Number));return a};
+ var nums=scan('(?:^|[^A-Za-zÀ-ÿ0-9])[Oo]\\s?[-.°]?\\s?','[Oo0]\\s?','g');
+ if(!nums.length)nums=scan('(?:fiche|dict[ée]e|orthographe|mots)[^\\n\\d]{0,40}0\\s?','[Oo0]\\s?','gi');
+ if(!nums.length)nums=scan('(?:fiche|dict[ée]e)s?\\s*(?:n°|n|no|num[ée]ros?)?\\s*','[Oo0]\\s?','gi');
+ nums=[...new Set(nums)].filter(n=>n>0&&n<18).sort((a,b)=>a-b);var has=nums.filter(n=>LISTS[n]),no=nums.filter(n=>!LISTS[n]);
+ if(has.length){o.d=has.join(',');o.r3='O';say.push((has.length>1?'Dictées : ':'Dictée : ')+has.map(n=>'O'+n).join(' et ')+(has.length>1?', règles comprises.':', règle comprise.'))}
+ if(no.length)say.push(no.map(n=>'O'+n).join(', ')+' : pas dans le jeu. Choisis « Ma liste » et recopie les mots.');
+ var ms=[...new Set(scan('(?:mental|mission)s?[^\\n\\d]{0,25}','(?:calcul\\s*)?(?:mental|mission)\\s*','gi'))].filter(n=>n>0&&n<16).sort((a,b)=>a-b);
+ if(ms.length){o.m=ms.join(',');say.push('Calcul : '+ms.map(n=>'Mental '+n+', '+MENTAL[n-1]).join(' + ')+'.'+(/mission/i.test(t)?' À vérifier : une « mission » est peut-être un autre exercice.':''))}
+ var ks=scan('gram(?:maire)?s?\\.?\\s*n?°?\\s*','gram(?:maire)?\\.?\\s*','gi').map(n=>'G'+n).concat(scan('conj(?:ugaison)?s?\\.?\\s*n?°?\\s*','conj(?:ugaison)?\\.?\\s*','gi').map(n=>'C'+n)).filter(k=>PACKS[k]),guess='';
+ if(!ks.length){var W=[[/\bCO[DI]\b|compl[ée]ments? d.objet/i,'G8'],[/circonstanciel/i,'G6'],[/compl[ée]ments? du nom/i,'G4'],[/adverbe/i,'G13'],[/attribut/i,'G11'],[/pr[ée]position/i,'G10'],[/d[ée]terminant/i,'G7'],[/pronoms? personnel/i,'G9'],[/conjonction/i,'G12'],[/phrases? (?:simple|complexe)/i,'G2'],[/plus-que-parfait/i,'C12'],[/pass[ée] compos[ée]/i,'C11'],[/pass[ée] simple/i,'C16'],[/imparfait/i,'C7'],[/\bfutur\b/i,'C13'],[/infinitif/i,'C2b']].filter(x=>x[0].test(t));if(W.length){ks=W.map(x=>x[1]);guess=' Trouvé d’après le mot, vérifie la fiche.'}}
+ ks=[...new Set(ks)];
+ if(ks.length){o.r3=(o.d?['O']:[]).concat(ks).join(',');say.push('Règle : '+ks.map(k=>PACKS[k].n).join(' + ')+(o.d?' + règle de la dictée':'')+'.'+guess)}
+ return{o:o,say:say};
+}
+// Settings follow the pasted text at once; "Annuler" brings back what was there before
+var before=null;
+$('hw').addEventListener('input',()=>{
+ var f=$('found'),t=$('hw').value,h=homework(t),ks=Object.keys(h.o);f.innerHTML='';document.querySelectorAll('.set').forEach(x=>x.classList.remove('set'));
+ if(!t.trim()){before=null;return}
+ if(!before)before={d:S.d,m:S.m,r3:S.r3};
+ Object.assign(S,before,h.o);save();menu();
+ if(!h.say.length){f.append(el('p','','Aucune leçon reconnue. Les réglages n’ont pas changé.'));return}
+ if(ks.length)f.append(el('p','next','C’est réglé pour cette semaine :'));
+ h.say.forEach(x=>f.append(el('p','',x)));
+ if(!ks.length)return;
+ if(!('m'in h.o))f.append(el('p','','Pas de calcul dans ce message : '+lessons().map(n=>'Mental '+n).join(' + ')+' reste en place.'));
+ if(!('d'in h.o))f.append(el('p','','Pas de dictée reconnue : '+sheets().map(k=>SHEETS[k]).join(' ; ')+' reste en place.'));
+ ks.forEach(k=>$(k).classList.add('set'));
+ var b=el('button','','Annuler');b.id='undo';b.onclick=()=>{Object.assign(S,before);before=null;save();$('hw').value='';menu();f.innerHTML='';document.querySelectorAll('.set').forEach(x=>x.classList.remove('set'));f.append(el('p','','Anciens réglages remis.'))};f.append(b)});
+$('copy').onclick=()=>{var t='Suivi Flying Cat\n'+skills().map(x=>`${x.k} : ${x.p} % sur ${x.n}, ${x.t} s. ${x.mix?x.mix+'. ':''}${x.todo.length?'À revoir : '+x.todo.join(', '):''}`).join('\n');navigator.clipboard.writeText(t).then(()=>$('copy').textContent='Copié',()=>$('copy').textContent='Copie impossible ici')};
+
+// ---------- web version: one child on several phones, and the parents' space ----------
+var API='https://sdmlyvzppeheexywvbtp.supabase.co',PUB='sb_publishable_SLFbvlgPZFflPtrQ2qocqw_OBu2oW7S'; // a public key: the database rules do the protecting
+var Cloud=(()=>{
+var LK='fc-link',PK='fc-parent',get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},put=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}};
+async function call(path,body,jwt,keep){var h={'Content-Type':'application/json',apikey:PUB};if(jwt)h.Authorization='Bearer '+jwt;
+ var r=await fetch(API+path,{method:'POST',headers:h,body:JSON.stringify(body||{}),keepalive:!!keep}),t=await r.text(),j=t?JSON.parse(t):null;if(!r.ok)throw Object.assign(new Error((j&&(j.error_code||j.message||j.msg||j.error_description))||r.status),{status:r.status});return j}
+var uid=()=>[...crypto.getRandomValues(new Uint8Array(9))].map(b=>b.toString(36).padStart(2,'0')).join('');
+var GAME=['stars','hints','turbos','shields','tank','n','cards','trips','cape','lv','pos','fars','done','log','miss'],SETS=['m','d','r3','own'],take=(o,k)=>Object.fromEntries(k.filter(x=>x in o).map(x=>[x,o[x]]));
+
+// ----- the child's phone -----
+var link=get(LK),ver=0,busy=0,again=0,m=/^#j=([0-9a-f]{32})$/.exec(location.hash);
+function attach(tok){
+ if(link&&link.t==tok)return;
+ // another child's link: that child's own progress comes from the server, not from what this phone held
+ if(link){S=BLANK();localKeep()}
+ link={t:tok,rev:-1,dirty:0};put(LK,link)}
+var localKeep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+var played=s=>(s.n||0)+(s.log||[]).length;
+// Both phones moved on: keep the one that played more, and lose no card, cape or finished level
+function merge(a,b){var w=Object.assign({},played(a)>played(b)?a:b),o=w===a?b:a;w.cards=[...new Set([...(a.cards||[]),...(b.cards||[])])];['cape','trips'].forEach(k=>w[k]=Math.max(a[k]||0,b[k]||0));['done','fars'].forEach(k=>w[k]=[0,1].map(i=>Math.max((a[k]||[])[i]||0,(b[k]||[])[i]||0)));return w}
+function note(t){var e=$('sync');if(e)e.textContent=t}
+async function sync(keep){
+ if(!link||PARENT)return;if(busy){again=1;return}busy=1;
+ var v=ver,send=S.hist.slice(0,300);send.forEach(h=>{if(!h[6])h[6]=uid()});if(send.length)localKeep();
+ try{var r=await call('/rest/v1/rpc/child_sync',{p_token:link.t,p_rev:link.rev,p_state:link.dirty&&link.rev>=0?take(S,GAME):null,p_answers:send},null,keep);
+  if(r.unknown){note('Ce lien ne marche plus. Demande le nouveau à ton parent.');busy=0;return}
+  var ids=new Set(send.map(h=>h[6]));S.hist=S.hist.filter(h=>!ids.has(h[6]));
+  Object.assign(S,take(r.settings||{},SETS));S.nk=r.name;S.dob=r.dob||'';
+  if(r.saved){link.rev=r.rev;if(ver==v)link.dirty=0}
+  else if(r.state||link.rev!=r.rev){ // the server knows something newer; wait for the menu before changing the game under his fingers
+   var calm=!$('menu').hidden||!$('profil').hidden||link.rev<0&&!Q&&Flight.mode=='start';
+   if(calm){var mine=take(S,GAME),theirs=r.state||{},empty=!Object.keys(theirs).length;
+    if(empty){link.dirty=played(mine)?1:0}else if(link.rev<0?played(mine)>0:link.dirty){Object.assign(S,merge(mine,theirs));link.dirty=1}else Object.assign(S,theirs);
+    link.rev=r.rev;if(link.dirty)again=1;Flight.level(S.lv);menu();if(!$('profil').hidden)show('menu')}
+  }else if(!$('menu').hidden)menu();
+  localKeep();put(LK,link);note(link.dirty?'':'Progression enregistrée.');if(S.hist.length)again=1;
+ }catch(e){note('Pas de connexion : la progression est gardée sur ce téléphone et partira plus tard.');again=0}
+ busy=0;if(again){again=0;setTimeout(sync,50)}}
+
+// ----- the parents' space -----
+var PARENT=location.hash=='#parent',ses=get(PK),kids=[],kid=null,tm=0;
+var signed=j=>{ses={a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in||3600)*1000,e:j.user&&j.user.email||ses&&ses.e};put(PK,ses)};
+async function rpc(fn,b){if(!ses)throw new Error('sign_in');
+ if(ses.x-Date.now()<60000)try{signed(await call('/auth/v1/token?grant_type=refresh_token',{refresh_token:ses.r}))}catch(e){if(e.status){ses=null;put(PK,null);draw()}throw e}
+ return call('/rest/v1/rpc/'+fn,b,ses.a)}
+var SAY={invalid_credentials:'Email ou mot de passe incorrect.',user_already_exists:'Ce compte existe déjà : connecte-toi.',weak_password:'Mot de passe trop court ou trop simple.',email_not_confirmed:'Ce compte attend une confirmation par email.',over_email_send_rate_limit:'Trop d’essais. Réessaie dans une heure.',email_address_not_authorized:'La confirmation par email est encore active dans Supabase.',email_address_invalid:'Cette adresse email n’est pas acceptée.',has_family:'Ce compte a déjà sa famille.'};
+var oops=e=>say(SAY[e.message]||(e.status?'Quelque chose n’a pas marché ('+e.message+').':'Pas de connexion. Réessaie.')),say=t=>{$('pmsg').textContent=t||''};
+async function enter(e,up){e.preventDefault();var mail=$('pe').value.trim(),pw=$('pw').value;if(!mail||!pw){say('Écris ton email et ton mot de passe.');return}if(up&&pw.length<10){say('Choisis au moins 10 caractères.');return}say('Un instant…');
+ try{var j=await call(up?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email:mail,password:pw});if(!j.access_token){say('Compte créé. Il attend une confirmation par email.');return}$('pw').value='';signed(j);say('');await load()}catch(x){oops(x)}}
+async function load(id){try{var h=await rpc('parent_home');kids=h.children;Cloud.parents=h.parents;kid=kids.find(k=>k.id==id)||kids[0]||null;await open()}catch(e){draw();oops(e)}}
+async function open(){
+ if(kid){var hist=await rpc('parent_answers',{p_child:kid.id});S=Object.assign(BLANK(),kid.state,take(kid.settings,SETS),{hist:hist,nk:kid.name,dob:kid.dob||''});S.r3=S.r3||'O';Flight.level(S.lv||0);menu();before=null;$('hw').value='';$('found').innerHTML=''}
+ draw()}
+function draw(){
+ $('pin').hidden=!!ses;$('pon').hidden=!ses;if(!ses)return;$('pwho').textContent=(Cloud.parents||[]).join(' et ')||ses.e||'';
+ var t=$('ptabs');t.innerHTML='';kids.forEach(k=>{var b=el('button','',k.name);b.setAttribute('aria-pressed',k==kid);b.onclick=()=>{kid=k;open().catch(oops)};t.append(b)});t.hidden=kids.length<2;
+ $('pkid').hidden=$('plk').hidden=!kid;$('pnew').open=!kid;$('pjoin').hidden=!!kids.length;$('pinv').hidden=!kids.length;$('pcode').textContent='';
+ if(kid){$('pname').textContent=kid.name;$('plink').value=location.origin+location.pathname+'#j='+kid.token;var s=kid.state,L=Flight.LEVELS[s.lv||0],d=(s.pos||[0,0])[s.lv||0],a=age(kid.dob);
+  $('pstat').textContent=(a!==null?a+' ans. ':'')+(kid.seen?'Dernière connexion : '+new Date(kid.seen).toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'. Niveau '+((s.lv||0)+1)+', '+Math.round(d)+' km sur '+L.last+'.':'N’a pas encore ouvert son lien.')}}
+async function push(){clearTimeout(tm);if(!kid)return;var k=kid,v=take(S,SETS);$('psave').textContent='Enregistrement…';try{await rpc('parent_set_homework',{p_child:k.id,p_settings:v});k.settings=v;$('psave').textContent='Enregistré. '+k.name+' aura ces réglages à la prochaine ouverture du jeu.'}catch(e){$('psave').textContent='Pas enregistré : '+(e.status?e.message:'pas de connexion')+'. Change un réglage pour réessayer.'}}
+var copy=(t,b)=>{var o=b.textContent;navigator.clipboard.writeText(t).then(()=>b.textContent='Copié',()=>b.textContent='Sélectionne et copie');setTimeout(()=>b.textContent=o,2000)};
+function parentPage(){
+ document.title='Flying Cat, espace parent';['menu','profil','quiz','hangar','land','c','fh'].forEach(i=>$(i).hidden=true);document.body.className='par';$('par').hidden=false;
+ var c=$('cfg');$('pcfg').append(...c.querySelector('.f').childNodes);
+ $('pform2').onsubmit=e=>enter(e);$('pup').onclick=e=>enter(e,1);$('pout').onclick=()=>{ses=null;put(PK,null);kids=[];kid=null;draw();say('')};
+ $('pcopy').onclick=()=>copy($('plink').value,$('pcopy'));$('plink').onfocus=()=>$('plink').select();
+ $('prenew').onclick=async()=>{if(!confirm('Créer un nouveau lien ? L’ancien ne marchera plus sur aucun téléphone.'))return;try{await rpc('parent_new_link',{p_child:kid.id});await load(kid.id)}catch(e){oops(e)}};
+ $('pinvb').onclick=async()=>{try{var k=await rpc('parent_invite');$('pcode').textContent='Code : '+k.replace(/(.{4})(?=.)/g,'$1 ')+'. Valable 7 jours, une seule fois. L’autre parent ouvre cette page, crée son compte et écrit ce code. Il aura le même accès que toi.'}catch(e){oops(e)}};
+ $('pjform').onsubmit=async e=>{e.preventDefault();try{if(await rpc('parent_join',{p_code:$('pj').value})){say('');await load()}else say('Ce code n’existe pas ou a expiré.')}catch(x){oops(x)}};
+ var y=new Date().getFullYear();$('kd').max=new Date().toISOString().slice(0,10);$('kd').min=(y-18)+'-01-01';
+ $('kform').onsubmit=async e=>{e.preventDefault();var n=$('kn').value.trim();if(!n||!$('kd').value){say('Écris le prénom et la date de naissance.');return}try{var id=await rpc('parent_add_child',{p_name:n,p_dob:$('kd').value});$('kn').value=$('kd').value='';say('');await load(id)}catch(x){oops(x)}};
+ $('pimp').onclick=async()=>{var d;try{d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob($('pold').value.trim().replace(/^FC1:/,'')),c=>c.charCodeAt(0))))}catch(e){say('Ce code n’est pas complet. Copie-le en entier.');return}
+  try{say('Un instant…');var h=(d.hist||[]).map((x,i)=>[...x.slice(0,6),'old-'+i]);for(var i=0;i<h.length;i+=400)await rpc('parent_import',{p_child:kid.id,p_state:null,p_answers:h.slice(i,i+400)});
+   var ok=await rpc('parent_import',{p_child:kid.id,p_state:take(d,GAME),p_answers:[]});await rpc('parent_set_homework',{p_child:kid.id,p_settings:take(d,SETS)});$('pold').value='';await load(kid.id);say(ok?'Progression reprise.':'Réponses reprises. La position du chat n’a pas changé, car il a déjà volé avec ce lien.')}catch(e){oops(e)}};
+ draw();if(ses)load()}
+return{
+ get linked(){return!!link},get parent(){return PARENT},parents:[],
+ touch(){if(PARENT){clearTimeout(tm);tm=setTimeout(push,700);return}ver++;if(link&&!link.dirty){link.dirty=1;put(LK,link)}},
+ sync,
+ start(){
+  addEventListener('hashchange',()=>{if(/^#(j=|parent)/.test(location.hash)||PARENT)location.reload()});
+  if(PARENT){parentPage();return}
+  if(m)attach(m[1]);
+  if(link){$('cfg').hidden=$('rel').hidden=true;$('who').disabled=true;sync()}
+  $('tolink').onclick=()=>{var q=/#j=([0-9a-f]{32})/.exec($('lk').value);if(!q){$('lk').value='';$('lk').placeholder='Colle le lien entier ici';return}location.hash='j='+q[1]};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(link&&(link.dirty||S.hist.length))sync(1)}else sync()});addEventListener('online',()=>sync())}}
+})();
+
+if(!Cloud||!Cloud.parent){menu();show('menu');newCape()}
+if(Cloud)Cloud.start();if(!S.n&&!S.log.length&&!S.nk&&!(Cloud&&(Cloud.linked||Cloud.parent)))profile(1);
+</script></body></html>
